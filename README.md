@@ -1,331 +1,259 @@
-<div align="center">
+# Conclusiones
 
-<img src="assets/upc-logo.jpeg" alt="UPC Logo" width="300" />
+## Conclusiones y recomendaciones
 
-# Universidad Peruana de Ciencias Aplicadas
+### Conclusiones
 
-### Carrera de Ingeniería de Software
+**Sobre el problema planteado.** En el Capítulo I formulamos el problema así: ¿cómo podríamos lograr que las madres gestantes y sus acompañantes vivan el embarazo con menos incertidumbre? La evidencia confirma que el problema es real: en un centro de salud de Lima, el 69.9 % de las gestantes evaluadas presentó ansiedad prenatal (Salgado-Contreras et al., 2023). Además, los estudios recientes muestran que las intervenciones móviles pueden reducir la ansiedad y el estrés durante el embarazo (Park et al., 2025; Kim et al., 2026) y que también conviene atender al padre o acompañante (Teague et al., 2025). HelpMom responde a ambos lados del problema con dos apps conectadas: la App Mamá para la gestante y la App Acompañante para su pareja.
 
-<br>
+**Sobre los supuestos.** Algunos supuestos del Lean UX cambiaron al implementar:
 
-**Curso:** Aplicaciones para Dispositivos Móviles (1ACC0238)  
-**NRC:** 13984
+- Supusimos un **sensor IoT** que enviaría mediciones reales. Para el MVP las mediciones son **simuladas**: la gestante ingresa la frecuencia cardiaca fetal y la temperatura, y el semáforo las clasifica. La integración con hardware real queda para una siguiente versión.
+- Supusimos un **asistente con IA generativa**. El asistente actual usa **reglas de triage** (palabras clave y combinaciones de palabras) que detectan nueve señales de alarma. Preferimos asegurar primero la detección de emergencias, que era el mayor riesgo identificado, antes de conectar un modelo de lenguaje.
+- Supusimos que el acompañante necesitaba ver el estado del bebé. Confirmamos que se le puede dar tranquilidad **sin mostrarle datos clínicos**: ve la semana, el color del semáforo y un mensaje general, nunca las mediciones, los síntomas ni las conversaciones.
+- Eliminamos el **"estado de ánimo"** de la landing y de los términos porque la app no lo registra. Preferimos prometer solo lo que el producto hace.
 
-<br>
+**Sobre las hipótesis.** El producto ya implementa las funcionalidades de las cinco hipótesis. Su validación se mide en las entrevistas de la sección 4.3 y, a futuro, con datos de uso reales:
 
-## Informe del Trabajo Final
+| Hipótesis | Funcionalidad implementada | Cómo se valida | Resultado |
+| :--- | :--- | :--- | :--- |
+| H1. Asistente 24/7 | Asistente con historial de conversaciones y detección de señales de alarma. | Entrevistas de validación y, con usuarias reales, número de consultas por semana. | [COMPLETAR tras las entrevistas] |
+| H2. Semáforo | Medición simulada clasificada en verde, amarillo o rojo con un mensaje en lenguaje sencillo. | Pregunta 6 del Segmento 1 (¿color o números?). | [COMPLETAR tras las entrevistas] |
+| H3. Guía diaria | Tres tips del día según la semana gestacional, que se pueden marcar como realizados. | Pregunta 6 del Segmento 2 y tips marcados por semana. | [COMPLETAR tras las entrevistas] |
+| H4. Pasa la Voz | Alertas de un toque con respuesta del acompañante ("voy en camino", "te llamo ahora", "ya me encargué"). | User flow 4 del Segmento 1 y flow 3 del Segmento 2, midiendo el tiempo de respuesta. | [COMPLETAR tras las entrevistas] |
+| H5. Triage | Protocolo de seguridad con llamada al 106 y alerta SOS automática al acompañante. | Pregunta 7 del Segmento 2 y escenario simulado de emergencia. | [COMPLETAR tras las entrevistas] |
 
-**Docente:** Quevedo Velasco, David Gerardo  
-**Equipo:** FetuSmart  
-**Proyecto:** HelpMom
+**Sobre el proceso de ingeniería.** Trabajar con Domain-Driven Design nos ayudó a separar los módulos del backend (Family, Pregnancy, Telemetry, Triage, Companion y Alerts) y a que cada app consuma solo lo que su rol necesita. Escribir el contrato de la API antes de construir las apps evitó la mayoría de errores de integración. Las 65 pruebas del backend nos dieron confianza para cambiarlo sin romper las apps. La revisión heurística del 17 de noviembre, junto con las entrevistas con usuarios, mostró que evaluar la usabilidad no puede quedar para el final (Sharma & Kumar, 2025; Alduhailan et al., 2025).
 
-<br>
+### Recomendaciones
 
-### Integrantes
+Para el roadmap de los productos de HelpMom recomendamos, en este orden:
 
-| Código | Apellidos, Nombres |
-| :---: | :--- |
-| u202218590 | Espinoza Cueva, Stephano jose |
-| u202223279 | Rivera Ayala, Gabriel Alejandro |
-| u202216163| Paredes Davila, Jose Adrian |
-| U20211G499 | Moscoso Bejar, Angelo Stephano |
-| U20221C726 | Hancco Poma, Keyner Ivan |
+1. **Completar la validación con usuarios** y medir H1 a H5 con métricas de uso reales.
+2. **Internacionalización:** pasar los textos de las apps y de la landing a archivos de recursos (`strings.xml`, ARB y diccionarios de Next.js), con inglés (en_US) como idioma por defecto y español latinoamericano (es_419).
+3. **Notificaciones push** con Firebase Cloud Messaging en lugar de consultar las alertas cada cierto tiempo, para que "Pasa la Voz" y la SOS lleguen al instante.
+4. **Asistente con IA generativa**, manteniendo el triage por reglas antes de cada respuesta del modelo (Spike SP05).
+5. **Sensor IoT real**, después de validar los umbrales del semáforo con un profesional de salud (Spikes SP02 y SP03).
+6. **Publicación en tiendas:** Google Play para las dos apps y App Store para la versión iOS de la App Acompañante, que ya es multiplataforma.
+7. **Pagos** del Plan Cuidado Integral con una pasarela local.
+8. En el proceso: usar siempre ramas `feature/*` con Pull Request y repartir mejor los commits entre todos los integrantes.
 
-<br><br>
+## Video App Validation
 
-**Período 202620**  
-**Setiembre 2026**
+En esta sección se documenta la validación de las aplicaciones con usuarios de los dos segmentos. Las apps se distribuyeron a los participantes mediante **Firebase App Distribution**, se instalaron en sus propios celulares y se evaluaron con el formato del Anexo E (ver sección 4.3.3). El video consolida las sesiones: cada entrevista incluye un título con el nombre del participante, su segmento y la fecha.
 
-</div>
----
+> [COMPLETAR: captura de un cuadro del video → subir como `assets/video-app-validation.png` y descomentar la línea de abajo]
+<!-- ![Video App Validation](./assets/video-app-validation.png) -->
 
-## Registro de Versiones del Informe
-
-| Version | Fecha | Autor | Descripcion de Modificacion |
-| :---: | :---: | :--- | :--- |
-| 0.1 | 10/09/2026 | Stephano Jose Espinoza Cueva | Se agregó la información base del informe, incluyendo la portada institucional, datos del curso, nombre de la startup, producto IoBuild e integrantes del equipo. También se incorporaron las primeras imágenes de presentación y la descripción general del perfil de la startup, dejando preparada la estructura inicial del documento para el desarrollo de los capítulos posteriores. |
-| 0.2 | 15/04/2026 | Stephano Jose Espinoza Cueva | Se realizó el primer avance del Capítulo I, desarrollando los antecedentes, la problemática y el contexto del proyecto. Además, se avanzó con el enfoque Lean UX mediante la elaboración del Problem Statement, el registro de supuestos principales, la formulación de Hypothesis Statements y la construcción inicial del Lean UX Canvas para orientar la propuesta de solución. |
-| 0.3 | 14/09/2026 | Keyner Hannco Poma | Se revisó y editó el Capítulo I para mejorar la coherencia de la redacción, la conexión entre la problemática y la solución propuesta, y la presentación del Lean UX Process. Asimismo, se integraron los aportes realizados por los integrantes en esta primera etapa y se organizó el contenido para mantener una estructura clara dentro del informe. |
-| 0.4 | 16/09/2026 | Keyner Hannco Poma | Se avanzó en el Capítulo II con el análisis competitivo, identificando soluciones similares, sus características, fortalezas y debilidades. También se incorporó el diseño de entrevistas, el registro de entrevistas realizadas y el análisis inicial de los hallazgos obtenidos. Finalmente, se documentó el progreso del needfinding como base para comprender mejor a los usuarios objetivo. |
-| 0.5 | 15/09/2026 | Angelo Moscoso Bejar | Se continuó el desarrollo del Capítulo II mediante la finalización del needfinding, incluyendo User Personas, User Task Matrix, User Journey Mapping y Empathy Mapping. Además, se trabajó el Big Picture EventStorming para identificar eventos relevantes del dominio y se inició la definición del Ubiquitous Language, permitiendo alinear la terminología del equipo con el contexto del producto. |
-| 0.6 | 14/09/2026 | Angelo Moscoso Bejar | Se complementó el Capítulo II con la identificación de épicas, user stories y technical stories. También se registraron criterios de aceptación, prioridades y dependencias entre historias, además de incorporar el Impact Mapping para relacionar objetivos del negocio, actores principales, impactos esperados y funcionalidades necesarias para IoBuild. |
-| 0.7 | 15/09/2026 | Jose Paredes Davila | Se integró el avance del Product Backlog en el Capítulo II, organizando las historias de usuario según su prioridad, estimación y relación con los objetivos del producto. Asimismo, se documentó el trabajo realizado en Trello junto con el equipo, dejando evidencia de la planificación colaborativa y de la gestión inicial de tareas para los siguientes sprints. |
-| 0.8 | 19/09/2026 | Jose Paredes Davila | Se avanzó en el diseño del producto dentro del Capítulo II, incorporando lineamientos visuales iniciales, arquitectura de información y propuestas UI/UX preliminares. Se documentaron guías de estilo, organización de contenido, primeras ideas de wireframes, mock-ups y flujos de interacción, buscando asegurar consistencia, usabilidad y coherencia con la propuesta de valor de IoBuild. |
-| 0.9 | 14/09/2026 | Gabriel Rivera Ayala  | Se consolidó el Capítulo II con artefactos de diseño y arquitectura, incluyendo prototipos, diagramas orientados a objetos, diseño de base de datos y elementos de arquitectura de software. Esta actualización permitió conectar los requisitos levantados con una propuesta técnica más estructurada, preparando la base para la implementación y documentación posterior del producto. |
-| 1.0 | 15/09/2026 | Gabriel Rivera Ayala  | Se culminó el Capítulo II mediante la revisión final de requisitos, diseño y arquitectura. También se añadió información sobre la configuración del entorno de desarrollo, la gestión del código fuente y la preparación del despliegue de la solución tecnológica. |
-
-## Project Report Collaboration Insights
-Enlace del repositorio: https://github.com/HelpMom-Mobile-Grupo2/helpmom-report 
-
-<div align="center">
-  <img src="assets/insightsTB1.png" alt="Insights AV1" width="500" />
-</div>
-
-## Student Outcome
-
-| Criterio Específico | Acciones Realizadas | Conclusiones |
-| :--- | :--- | :--- |
-| Actualiza conceptos y conocimientos necesarios para su desarrollo profesional y, en especial, para su proyecto en soluciones de software. | **Stephano Jose Espinoza Cueva:** **AV1:** Desarrollo: Capítulo I: Presentación. 1.1. Startup Profile (1.1.1. Descripción, 1.1.2. Perfiles del equipo). 1.2. Solution Profile (1.2.1. Antecedentes y problemática). 1.2.2. Lean UX Process (1.2.2.1. Problem Statements, 1.2.2.2. Assumptions, 1.2.2.3. Hypothesis Statements, 1.2.2.4. Lean UX Canvas). 1.3. Segmentos objetivo. Capítulo II (Inicio): 2.1. Competidores (2.1.1. Análisis competitivo, 2.1.2. Estrategias y tácticas). Además, ayudó en la mejora de los diagramas. **TB1:** Desarrollo: 3.1.3. Landing Page UI Design (3.1.3.1. Wireframe, 3.1.3.2. Mock-up). 4.1. Software Configuration Management (4.1.1. Software Development Environment Configuration, 4.1.2. Source Code Management, 4.1.3. Source Code Style Guide & Conventions, 4.1.4. Software Deployment Configuration). 4.2.1.8. Software Deployment Evidence for Sprint Review.<br><br>**Keyner Ivan Hancco Poma:** **AV1:** Desarrollo: Capítulo II: Requirements Development. 2.2. Entrevistas (2.2.1. Diseño, 2.2.2. Registro, 2.2.3. Análisis). 2.3. Needfinding (Parte UX). 2.3.1. User Personas. 2.3.2. User Task Matrix. 2.3.3. User Journey Mapping. 2.3.4. Empathy Mapping. Además, ayudó en la mejora de los diagramas. **TB1:** Desarrollo colaborativo: 3.1.3. Landing Page UI Design (3.1.3.1. Wireframe, 3.1.3.2. Mock-up). 4.1. Software Configuration Management (4.1.1 al 4.1.4). 4.2.1.8. Software Deployment Evidence for Sprint Review.<br><br>**Angelo Stephano Moscoso Bejar:** **AV1:** Desarrollo: Capítulo II: Requirements Development. 2.3.5. Big Picture EventStorming. 2.3.6. Ubiquitous Language. 2.4. Requirements specification (2.4.1. User Stories, 2.4.2. Impact Mapping, 2.4.3. Product Backlog). 2.5.1. EventStorming Estratégico (2.5.1.1. Candidate Context Discovery, 2.5.1.2. Domain Message Flows Modeling). Además, ayudó en la mejora de los diagramas. **TB1:** Desarrollo: 3.1.2. Information Architecture (3.1.2.1. Organization Systems, 3.1.2.2. Labelling Systems, 3.1.2.3. SEO Tags and Meta Tags, 3.1.2.4. Searching Systems, 3.1.2.5. Navigation Systems). Capítulo IV: 4.2. Landing Page & Mobile Application Implementation (4.2.1. Sprint n, 4.2.1.1. Sprint Planning n, 4.2.1.2. Aspect Leaders and Collaborators, 4.2.1.3. Sprint Backlog n, 4.2.1.9. Team Collaboration Insights during Sprint).<br><br>**Jose Adrian Paredes Davila:** **AV1:** Desarrollo: Capítulo II: Requirements Development. 2.5.1.3. Bounded Context Canvases. 2.5.2. Context Mapping. 2.5.3. Software Architecture (Modelo C4). 2.5.3.1. Context Level Diagrams. 2.5.3.2. Container Level Diagrams. 2.5.3.3. Deployment Diagrams. Además, ayudó en la mejora de los diagramas. **TB1:** Desarrollo: Capítulo III: Solution UI/UX Design. 3.1. Product design (3.1.1. Style Guidelines, 3.1.1.1. General Style Guidelines). 3.1.4. Mobile Applications UX/UI Design (3.1.4.1. Wireframes, 3.1.4.2. Wireflow Diagrams, 3.1.4.3. Mock-ups, 3.1.4.4. User Flow Diagrams, 3.1.4.5. Prototyping).<br><br>**Gabriel Alejandro Rivera Ayala:** **AV1:** Desarrollo: Capítulo II: Requirements Development. 2.6. Tactical-Level Domain-Driven Design (Completo). 2.6.x.1 al 2.6.x.4 (Domain, Interface, Application e Infrastructure Layers). 2.6.x.5. Component Level Diagrams. 2.6.x.6. Code Level Diagrams (2.6.x.6.1. Class Diagrams, 2.6.x.6.2. Database Design Diagram). Además, ayudó en la mejora de los diagramas. **TB1:** Desarrollo: 4.2.1.4. Development Evidence for Sprint Review. 4.2.1.5. Testing Suite Evidence for Sprint Review. 4.2.1.6. Execution Evidence for Sprint Review. 4.2.1.7. Services Documentation Evidence for Sprint Review. | En AV1 y TB1, el equipo evidenció actualización constante de conocimientos al aplicar DDD estratégico y táctico, además de integrar el diseño UI/UX avanzado (Wireframes y Mockups), arquitectura de información y la implementación técnica ágil del producto bajo pipelines de CI/CD. |
-| Reconoce la necesidad del aprendizaje permanente para el desempeño profesional y el desarrollo de proyectos en soluciones de software. | **Stephano Jose Espinoza Cueva:** **AV1:** Investigó de forma autónoma nuevas tendencias en metodologías Lean UX y análisis competitivo. **TB1:** Investigó estándares modernos de diseño web y se capacitó en flujos de integración y despliegue continuo (GitHub Flow, CI/CD con Vercel) para estructurar el entorno de desarrollo del proyecto.<br><br>**Keyner Ivan Hancco Poma:** **AV1:** Revisó documentación especializada sobre técnicas de Needfinding y mapeo de empatía. **TB1:** Reforzó sus conocimientos sobre marcos de trabajo ágiles y gestión de repositorios, aplicando normativas de estilo (Conventional Commits) y configurando evidencias de despliegue en la nube.<br><br>**Angelo Stephano Moscoso Bejar:** **AV1:** Profundizó de manera autodidacta en técnicas de EventStorming y Domain-Driven Design (DDD). **TB1:** Profundizó en conceptos de Arquitectura de la Información (SEO, metadatos, navegación) y prácticas de gestión de Sprints ágiles (Scrum), mejorando la organización de los contenidos.<br><br>**Jose Adrian Paredes Davila:** **AV1:** Se capacitó proactivamente en diagramación con Modelo C4. **TB1:** Exploró por su cuenta nuevas guías de estilo universales (Material Design/Cupertino) y herramientas avanzadas de prototipado para diseñar interfaces de aplicaciones móviles altamente intuitivas.<br><br>**Gabriel Alejandro Rivera Ayala:** **AV1:** Investigó e implementó patrones de diseño táctico avanzados para el desarrollo de software. **TB1:** Investigó sobre herramientas modernas de automatización de pruebas (Testing Suites) y la generación estándar de documentación de servicios, asegurando la calidad del código a largo plazo. | En AV1 y TB1, el grupo demostró aprendizaje permanente investigando estándares de UI/UX, herramientas de despliegue continuo (CI/CD) y metodologías ágiles (Scrum), aplicando estos conocimientos en la codificación, testeo y despliegue real del proyecto. |
-
-
-
-## Objetivos SMART
-
-Esta sección presenta el plan de crecimiento profesional postgrado de cada integrante, con dos objetivos SMART por persona.
-
-### 1. Stephano Jose Espinoza Cueva (U202218590)
-
-#### 1.1. Evolución a Full Stack con Énfasis en Arquitectura Móvil y Backend
-- **Specific:** Consolidar mi perfil como desarrollador Full Stack, integrando competencias avanzadas en la creación de interfaces móviles nativas (Kotlin) y la estructuración de servicios backend robustos (Spring Boot).
-- **Measurable:** Desarrollar e implementar una solución integral (cliente y servidor) que abarque al menos 5 módulos o flujos de negocio principales completamente operativos.
-- **Achievable:** Asignar un bloque de estudio y desarrollo activo de 12 horas por semana, focalizado en la intercomunicación efectiva y el consumo de APIs entre el frontend y el backend.
-- **Relevant:** Adquirir un entendimiento holístico del ciclo de vida del software, incrementando mi adaptabilidad técnica y mi valor competitivo en la industria tecnológica.
-- **Time-bound:** Tener la aplicación desarrollada y lista para despliegue en un plazo máximo de 6 meses.
-
-#### 1.2. Acreditación Profesional en Desarrollo Avanzado con Kotlin
-- **Specific:** Alcanzar un nivel de maestría en las características avanzadas del lenguaje Kotlin, aplicables tanto para el ecosistema móvil como para la lógica del lado del servidor.
-- **Measurable:** Conseguir la acreditación oficial "Kotlin Certified Developer" respaldada por JetBrains.
-- **Achievable:** Completar el itinerario formativo oficial de la tecnología y resolver laboratorios o proyectos prácticos de alta complejidad.
-- **Relevant:** Validar técnicamente mis habilidades en el lenguaje core empleado en el proyecto Centralis, respaldando mi nivel de expertise ante el equipo.
-- **Time-bound:** Superar la evaluación oficial dentro de un margen de 5 meses posteriores a la culminación de mis estudios.
-
-### 2. Angelo Stephano Moscoso Bejar (U20211G499)
-
-#### 2.1. Integración de Inteligencia Artificial en Arquitecturas de Software
-- **Specific:** Implementar flujos de trabajo avanzados y características basadas en Inteligencia Artificial dentro del ciclo de vida de desarrollo de software y aplicaciones web.
-- **Measurable:** Integrar con éxito herramientas de IA generativa y APIs de modelos de lenguaje en al menos 2 proyectos clave de ingeniería de software, como el desarrollo del repositorio HydroSmart.
-- **Achievable:** Aprovechar el manejo activo de herramientas como GitHub Copilot y flujos de investigación con Perplexity Pro para profundizar en la construcción de soluciones tecnológicas impulsadas por IA.
-- **Relevant:** Para mantener una ventaja competitiva en el mercado de la ingeniería de software moderno, optimizar tiempos de programación y ofrecer productos innovadores.
-- **Time-bound:** Diseñar la arquitectura de integración en los próximos 3 meses y lograr desplegar los proyectos con las funciones de IA completamente operativas en un plazo de 8 meses.
-
-#### 2.2. Dominio en Despliegue Continuo (CI/CD) y Trabajo Colaborativo Ágil
-- **Specific:** Especializarse en la gestión avanzada de repositorios, automatización de pruebas y despliegue de aplicaciones para asegurar entregas continuas en entornos de desarrollo ágiles.
-- **Measurable:** Configurar pipelines automatizados (ej. GitHub Actions) para el despliegue en la nube en al menos 3 repositorios colaborativos o simulaciones de entorno real.
-- **Achievable:** Extender la experiencia en administración de repositorios en GitHub hacia flujos más complejos, aplicando las mejores prácticas aprendidas en cohortes de desarrollo y hackathons como los de No Country.
-- **Relevant:** Para garantizar que los productos de software sean escalables, mantenibles y cumplan con los estándares profesionales exigidos para el pase a producción en equipo.
-- **Time-bound:** Implementar el primer pipeline automatizado en los próximos 2 meses y alcanzar un dominio técnico intermedio-avanzado en herramientas de despliegue dentro de 6 meses.
-
-### 3. Keyner Hancco (U20221C726)
-
-#### 3.1. Especialización en Desarrollo de Aplicaciones Móviles Multiplataforma
-- **Specific:** Alcanzar un dominio sólido del desarrollo de aplicaciones móviles con Flutter y Kotlin, integrándolas con servicios backend propios construidos en Laravel y Spring Boot bajo arquitecturas limpias.
-- **Measurable:** Publicar al menos 2 aplicaciones propias en Google Play Store con usuarios activos reales y obtener una certificación oficial en desarrollo móvil (Associate Android Developer o equivalente en Flutter).
-- **Achievable:** Destinar 8 horas semanales al estudio y práctica, apoyándome en la documentación oficial de Android Developers, Flutter Docs y Kotlin Docs, y reutilizando como base los productos que ya he desplegado, llevándolos a una versión móvil nativa.
-- **Relevant:** Para acceder a posiciones de Mobile Developer en startups y empresas tecnológicas de Perú y Latinoamérica, y para ampliar el alcance de las soluciones que desarrollo hacia el canal donde realmente está el usuario final.
-- **Time-bound:** Conseguir la certificación y publicar la primera aplicación durante los primeros 6 meses tras graduarme, y la segunda antes de cumplir 12 meses.
-
-#### 3.2. Liderazgo Técnico en Equipos de Desarrollo Móvil
-- **Specific:** Desarrollar las competencias de liderazgo técnico necesarias para dirigir equipos de desarrollo móvil, definiendo la arquitectura, los estándares de código y la estrategia de release de los productos.
-- **Measurable:** Coordinar un equipo de 3 a 5 desarrolladores móviles y alcanzar un puesto de Tech Lead o Mobile Development Manager en un plazo de 5 años.
-- **Achievable:** Apoyarme en la certificación Scrum ya obtenida, buscar mentoría de líderes técnicos con experiencia en productos móviles, tomar cursos de gestión ágil y asumir progresivamente la responsabilidad de módulos completos dentro de la empresa donde trabaje.
-- **Relevant:** Para dirigir la construcción de productos móviles de alto impacto en el mercado peruano y guiar la formación de desarrolladores junior dentro del equipo.
-- **Time-bound:** Ocupar un puesto de liderazgo intermedio a los 3 años de graduarme y uno senior a los 5 años.
-
-### 4. Jose Paredes (U202216163)
-
-#### 4.1. Especialización en Ciberseguridad para Aplicaciones Móviles
-- **Specific:** Dominar la implementación de arquitecturas seguras y prácticas de DevSecOps en el ciclo de vida del desarrollo de aplicaciones móviles nativas y multiplataforma.
-- **Measurable:** Obtener una certificación técnica en ciberseguridad (como CompTIA Security+ o una especialización en *Mobile Security*) y realizar auditorías de vulnerabilidades (ej. OWASP Mobile Top 10) en al menos 2 aplicaciones publicadas.
-- **Achievable:** Dedicar 6 horas semanales al estudio de criptografía, gestión de vulnerabilidades en *endpoints* móviles y protección de datos, aplicando estos conceptos en proyectos de ingeniería de software.
-- **Relevant:** Para consolidar un perfil profesional altamente competitivo al fusionar la creación de productos móviles con mi meta a largo plazo de especializarme en la protección y fortificación de sistemas digitales.
-- **Time-bound:** Lograr la certificación técnica y ejecutar las auditorías en proyectos reales dentro de los primeros 12 meses tras egresar de la universidad.
-
-#### 4.2. Integración Segura de Inteligencia Artificial en Ecosistemas Móviles
-- **Specific:** Liderar la arquitectura y el desarrollo de aplicaciones móviles que integren servicios en la nube y agentes de Inteligencia Artificial, garantizando el manejo seguro y privado de la información.
-- **Measurable:** Desarrollar y desplegar en producción al menos una aplicación móvil completa que consuma modelos generativos (como Azure OpenAI) a través de un backend robusto y seguro estructurado en Python o Node.js.
-- **Achievable:** Aprovechar la experiencia práctica en la creación de prototipos con IA y desarrollo full-stack, invirtiendo tiempo continuo en dominar la integración eficiente de SDKs móviles y APIs RESTful.
-- **Relevant:** Para posicionarme estratégicamente en la intersección de tres áreas de alta demanda en el mercado tecnológico: la ingeniería de software móvil, la innovación impulsada por IA y la arquitectura de software.
-- **Time-bound:** Completar el despliegue de la aplicación, documentando su arquitectura de seguridad, en un plazo de 8 a 10 meses después de obtener el título de bachiller.
-
-### 5. Gabriel Rivera (U202223279)
-#### 5.1. Fortalecimiento de Seguridad en Soluciones Móviles y Salud Digital
-- **Specific:** Perfeccionar el diseño de arquitecturas móviles resilientes e incorporar controles DevSecOps a lo largo del ciclo de vida del software, priorizando el cifrado de datos en reposo y tránsito para aplicaciones clínicas y multiplataforma.
-- **Measurable:** Aprobar una certificación técnica de seguridad digital (como CompTIA Security+ o enfocada en seguridad móvil) y ejecutar análisis de vulnerabilidades basados en el estándar OWASP Mobile Top 10 sobre 2 proyectos en producción.
-- **Achievable:** Asignar una carga de 6 horas a la semana a la revisión de estándares de protección de información sensible, análisis estático/dinámico de código (SAST/DAST) y bastionado de APIs móviles, aplicando lo aprendido en entornos de software reales.
-- **Relevant:** Responder a la alta exigencia ética y normativa en proyectos con datos confidenciales (como registros perinatales), construyendo una trayectoria sólida en ingeniería de software orientada a la ciberseguridad.
-- **Time-bound:** Obtener la acreditación profesional y concluir los dos diagnósticos de seguridad en un periodo de 12 meses posteriores a la culminación de los estudios universitarios.
-
-#### 5.2. Implementación de Servicios de IA Generativa y Nube en Clientes Móviles
-- **Specific:** Dirigir la arquitectura e integración de módulos conversacionales y algoritmos de triage basados en modelos fundacionales, asegurando una canalización de datos anonimizada, desacoplada y eficiente hacia la nube.
-- **Measurable:** Construir y poner en marcha un producto móvil funcional conectado a microservicios backend que orquesten APIs de modelos de lenguaje (LLMs como OpenAI o Gemini) con latencia optimizada y filtros de seguridad para entradas y salidas.
-- **Achievable:** Capitalizar las bases en desarrollo backend, diseño por capas e integración de servicios externos para estructurar interfaces REST/gRPC bien acotadas y con manejo de estados de emergencia.
-- **Relevant:** Dominar el área de mayor innovación tecnológica actual, combinando la experiencia de usuario en dispositivos portátiles con backend distribuido e inteligencia artificial aplicada a escenarios asistenciales críticos.
-- **Time-bound:** Finalizar la arquitectura, pruebas de carga y puesta en marcha del aplicativo dentro de una ventana de 8 a 10 meses tras la obtención del grado académico.
-
-# Capítulo I: Introducción
-
-## 1.1. Startup Profile
-
-A continuación, se brindará información sobre a qué se dedica nuestra empresa, FetuSmart.
-
-### 1.1.1. Descripción de la Startup
-
-FetuSmart es una startup que se dedica principalmente al desarrollo de software. Fue creada por estudiantes de la Universidad Peruana de Ciencias Aplicadas (UPC) con la visión de generar un impacto social positivo. El objetivo de FetuSmart es ayudar a mujeres gestantes y a sus familias a transitar la etapa del embarazo con tranquilidad y seguridad. Asimismo, FetuSmart se compromete a ofrecer una aplicación móvil accesible, intuitiva, empática y centrada en brindar paz mental, mejorando significativamente la calidad de vida de los futuros padres mediante autonomía, soporte continuo y conexión compartida.
-
-**Misión:** Desarrollar soluciones tecnológicas móviles accesibles y eficientes que acompañen a las familias durante la gestación, integrando inteligencia artificial y monitoreo inteligente de forma intuitiva y sin generar estrés.
-
-**Visión:** En un futuro cercano, FetuSmart se destacará como una empresa líder en el desarrollo de soluciones de salud materno-infantil digital. Asimismo, se le reconocerá por su compromiso con la accesibilidad, la innovación social, la reducción de la ansiedad prenatal y la mejora continua de la dinámica familiar durante el embarazo.
-
-### 1.1.2. Perfiles de integrantes del equipo
-
-| Miembros del equipo | Codigo Estudiante | Carrera | Descripción |
-| :--- | :---: | :---: | :--- |
-| **Stephano Jose Espinoza Cueva**<br><br><img src="assets/Stephano.png" width="100"> | U202218590 | Ingeniería de Software | Hola, soy Stephano Jose Espinoza Cueva, tengo 21 años y soy estudiante de 7mo ciclo de Ingeniería de Software en la UPC, enfocado en crear soluciones tecnológicas escalables con un fuerte énfasis en buenas prácticas. Mis habilidades principales se centran en el diseño y estructuración de proyectos utilizando Domain-Driven Design (DDD), Clean Architecture, microservicios y modelado C4, además de tener gran experiencia en el trabajo colaborativo para el desarrollo de startups y plataformas integrales. A nivel técnico, domino el desarrollo frontend con tecnologías como React, Next.js, Vue.js, Flutter y Tailwind CSS, y cuento con un sólido manejo del backend y bases de datos empleando .NET, C#, Node.js, Python, MySQL y PostgreSQL. Mis expectativas del equipo son integrarme a un entorno dinámico y comunicativo donde podamos aportar ideas, aplicar arquitecturas limpias y construir juntos productos de alto impacto que resuelvan problemas reales. |
-| **Angelo Stephano Moscoso Bejar**<br><br><img src="assets/teffo.jpeg" width="100"> | [U20211G499] | Ingeniería de Software | Soy Stephano Moscoso, tengo 22 años y soy estudiante de Ingeniería de Software en la UPC. Me apasiona el desarrollo web, destacando en la creación de interfaces Frontend intuitivas con herramientas como Figma, y en el diseño de arquitecturas Backend eficientes para soluciones comerciales o personales. Domino flujos de trabajo y control de versiones con GitHub, y me apoyo activamente en integraciones de inteligencia artificial como GitHub Copilot para optimizar la calidad y rapidez de mi código. Mi expectativa para el equipo es formar un entorno ágil, colaborativo y de comunicación abierta, donde podamos potenciar nuestras habilidades conjuntas y desarrollar productos tecnológicos innovadores y de alto impacto |
-| **Keyner Ivan Hancco Poma**<br><br><img src="assets/keyner.jpeg" width="100"> | U20221C726 | Ingeniería de Software | Soy Keyner Hancco, tengo 21 años y soy estudiante de 8vo ciclo de Ingeniería de Software en la UPC, Con dominio e interés en tecnologías C++, Python, CSS, HTML, Figma, SQL, JS, Considero que cuento con excelentes habilidades de comunicación, organización y colaboración en equipo. Siempre dispuesto a aprender sobre nuevas tecnologías que complementen mi perfil profesional y colaborar para crear soluciones en equipo.|
-| **Jose Adrian Paredes Davila**<br><br><img src="assets/foto_jose.jpeg" width="100"> | U202216163 | Ingeniería de Software | Hola, soy Jose Adrian Paredes Davila, tengo 21 años y soy estudiante de 7mo ciclo de Ingeniería de Software en la UPC, con un fuerte enfoque en la integración de servicios en la nube e Inteligencia Artificial, y una meta a largo plazo orientada a la ciberseguridad. Mis habilidades principales abarcan el desarrollo full-stack, la resolución algorítmica y el despliegue de proyectos bajo metodologías ágiles y trabajo colaborativo. A nivel técnico, cuento con experiencia construyendo aplicaciones interactivas e interfaces de usuario utilizando Angular, React, HTML5, CSS3 y JavaScript, así como en el backend y la gestión de datos con Node.js, Python, MySQL, PostgreSQL y soluciones NoSQL. Además, manejo con solidez herramientas de control de versiones y entornos cloud como Git, GitHub, Vercel y Azure DevOps (incluyendo integraciones con Azure OpenAI). Mis expectativas para el equipo en este proyecto son mantener una comunicación fluida, aplicar rigurosamente los principios de Domain-Driven Design (DDD) y colaborar en la construcción de una aplicación móvil robusta, segura y de alto impacto. |
-| **Gabriel Alejandro Rivera Ayala**<br><br><img src="assets/Gabriel.jpg" width="100"> | U202223279 | Ingeniería de Software | Soy estudiante de Ingeniería de Software. Me interesa el aprendizaje continuo en todo lo relacionado al desarrollo de aplicaciones interactivas. He desarrollado proyectos en C++, Python, HTML y CSS. Actualmente estoy aprendiendo a realizar aplicaciones móviles. Me considero una persona trabajadora y apoyaré a mis compañeros a realizar un buen trabajo. |
-
-## 1.2. Solution Profile
-
-En este punto del informe, se presentará información detallada sobre nuestro producto de software, incluyendo su nombre, descripción y el modelo de monetización.
-
-### Product Name
-
-Se decidió llamar a nuestro producto **“HelpMom”**, un nombre compuesto por dos palabras en inglés: “Help” (ayuda) y “Mom” (mamá). Esta combinación refleja claramente el propósito principal de la plataforma: brindar apoyo integral a las madres y herramientas de acompañamiento activo a las parejas durante el embarazo y los primeros meses de vida del bebé.
-
-### Product Description
-
-HelpMom es una aplicación móvil cuya función principal es acompañar a la pareja durante la gestación. A través de una arquitectura optimizada para dispositivos móviles, la app traduce datos médicos complejos de sensores IoT a un sistema de "semáforos" amigable para reducir la ansiedad. Además, integra un Asistente IA disponible 24/7 con triage de emergencias y un "Modo Compañero" que permite al padre o acompañante involucrarse activamente mediante consejos prácticos diarios y alertas de asistencia rápida.
-
-### Monetización
-
-HelpMom funciona mediante un modelo de suscripción mensual o anual. Se ofrecen dos planes diseñados para adaptarse a diferentes niveles de necesidad y acompañamiento tecnológico durante el embarazo y el posparto:
-
-- **Plan Básico:** Dirigido a madres que requieren organización básica e información confiable.
-  - Acceso a la vista "Mi Cuerpo" para registro de síntomas y métricas básicas.
-  - Desbloqueo de contenido educativo semanal en la sección "Aprendizaje".
-  - Píldoras de autoestima y recordatorios básicos.
-  - Acceso al "Modo Compañero" con envío de alertas rápidas (Pasa la Voz).
-
-- **Plan Cuidado Integral:** Pensado para una maternidad monitoreada de forma inteligente y segura. Incluye todo lo del Plan Básico, más:
-  - Acceso ilimitado al Asistente IA (Chat) 24/7 para consultas de rutina.
-  - Triage Inteligente con bloqueos de seguridad y alertas de emergencia.
-  - Sincronización y traducción de datos del sensor IoT (Sistema de Semáforo).
-  - Guía Diaria avanzada del Acompañante con tips contextualizados a los datos de la madre.
-
-
-**Análisis 5W2H:**
-
-| Elemento | Descripción |
+| Dato | Valor |
 | :--- | :--- |
-| **Who (Quién)** | Madres gestantes (especialmente primerizas) y sus parejas o acompañantes que buscan vivir el embarazo con tranquilidad, conexión y apoyo activo, minimizando la incertidumbre. |
-| **What (Qué)** | Plataforma móvil que centraliza el monitoreo de salud mediante IoT simplificado, ofrece soporte emocional y médico de rutina vía un asistente de IA, y sincroniza la experiencia familiar con un Modo Compañero. |
-| **Where (Dónde)** | Desde cualquier lugar y en cualquier momento a través de dispositivos móviles (smartphones iOS/Android). |
-| **When (Cuándo)** | Durante toda la etapa del embarazo (fase prenatal) y el posparto, adaptando el contenido y el soporte de la IA dinámicamente según la semana exacta de gestación. |
-| **Why (Por qué)** | Las madres primerizas suelen sufrir ansiedad por la sobreinformación y la falta de soporte inmediato, mientras que los datos médicos crudos generan más estrés. Además, los padres/acompañantes a menudo se sienten excluidos o no saben cómo ayudar de forma práctica al no contar con herramientas orientadas a ellos. |
-| **How (Cómo)** | Mediante una app móvil con navegación por Bottom Bar, un bot conversacional con bloqueos de emergencia, interpretación de datos IoT mediante un sistema de diseño de estado (semáforo) y vinculación de cuentas (madre-acompañante) por código QR. |
-| **How Much (Cuánto)** | La plataforma es accesible a través de una suscripción mensual o anual, dependiendo de las características tecnológicas (IA e IoT) habilitadas en cada plan. |
+| Nombre del archivo | `upc-pre-202620-1acc0238-13984-fetusmart-validation-tb2.mp4` |
+| URL (OneDrive) | [COMPLETAR] |
+| Duración | [COMPLETAR: mm:ss] |
 
-### 1.2.2. Lean UX Process
+## Video About the Product
 
-El proceso Lean UX que adoptamos está orientado a maximizar la eficiencia en el desarrollo de nuestro producto, enfocándose en principios fundamentales como la validación continua, el pensamiento crítico y la acción rápida. A partir de esta filosofía, hemos estructurado nuestro propio enfoque Lean UX, basado en cuatro componentes esenciales: definición de problemas, formulación de suposiciones, creación de hipótesis y desarrollo de un lienzo estratégico.
+El video About the Product está dirigido a los visitantes de la Landing Page que quieren entender qué es HelpMom y cómo los ayuda. Resume el problema de la ansiedad durante el embarazo, muestra las dos apps en uso (la de la gestante y la de su acompañante) y explica los planes. Mantiene el tono cálido y tranquilo del producto e incluye testimonios de participantes de las entrevistas. El video está incrustado en la sección "Videos" de la Landing Page.
 
-#### 1.2.2.1. Lean UX Problem Statements
+> [COMPLETAR: captura de un cuadro del video → subir como `assets/video-about-the-product.png` y descomentar la línea de abajo]
+<!-- ![Video About the Product](./assets/video-about-the-product.png) -->
 
-Nuestro producto busca acompañar a las madres gestantes y a sus parejas o acompañantes durante el embarazo, con el objetivo de que vivan esta etapa con tranquilidad, se mantengan informados sobre la evolución de la gestación y se sientan parte activa del proceso.
+| Dato | Valor |
+| :--- | :--- |
+| Nombre del archivo | `upc-pre-202620-1acc0238-13984-fetusmart-about-the-product-tb2.mp4` |
+| URL (OneDrive) | [COMPLETAR] |
+| URL (YouTube) | https://youtu.be/byt8gBcuR3w |
+| Duración | [COMPLETAR: entre 1 y 2 minutos] |
 
-Sin embargo, hemos observado que este objetivo no se cumple en la experiencia actual de las familias. En las entrevistas realizadas a madres gestantes y acompañantes primerizos de Lima, se identificó que la incertidumbre sobre el estado del embarazo está presente de forma constante en su día a día. Las madres manifiestan ansiedad recurrente por el bienestar de su bebé, especialmente en momentos en los que no pueden consultar a un profesional, y terminan buscando sus síntomas en internet o soportando molestias en silencio. Por su parte, los acompañantes reconocen no saber qué ocurre en cada etapa ni cómo actuar, por lo que preguntan repetidamente a la madre cómo se siente y describen su propio rol como el de un "espectador".
+## Video About the Team
 
-> **¿Cómo podríamos lograr que las madres gestantes y sus acompañantes vivan el embarazo con menos incertidumbre, sintiéndose tranquilos e informados en cada etapa de la gestación?**
+El video About the Team resume cómo trabajó el equipo FetuSmart durante el ciclo: las sesiones de planificación, el diseño en Figma, la implementación de las apps y del backend, y la validación. Incluye narración en off del proceso y el testimonio de cada integrante sobre las actividades que realizó y el desarrollo del Student Outcome. También está incrustado en la Landing Page.
 
-#### 1.2.2.2. Lean UX Assumptions
+> [COMPLETAR: captura de un cuadro del video → subir como `assets/video-about-the-team.png` y descomentar la línea de abajo]
+<!-- ![Video About the Team](./assets/video-about-the-team.png) -->
 
-**Business Assumptions**
+| Sección | Inicio (hh:mm:ss) |
+| :--- | :---: |
+| Presentación del equipo y de HelpMom | [COMPLETAR] |
+| Proceso de trabajo y retrospectiva | [COMPLETAR] |
+| Testimonio de Espinoza Cueva, Stephano Jose | [COMPLETAR] |
+| Testimonio de Hancco Poma, Keyner Ivan | [COMPLETAR] |
+| Testimonio de Moscoso Bejar, Angelo Stephano | [COMPLETAR] |
+| Testimonio de Paredes Davila, Jose Adrian | [COMPLETAR] |
+| Testimonio de Rivera Ayala, Gabriel Alejandro | [COMPLETAR] |
+| Cierre | [COMPLETAR] |
 
-- **Creemos que nuestras usuarias tienen la necesidad de:** recibir respuestas rápidas a dudas de rutina 24/7, monitorear su embarazo sin estrés y poder comunicar sus necesidades físicas a su pareja de forma sencilla.
-- **Estas necesidades se pueden satisfacer con:** una app móvil dividida en módulos claros (Inicio, Mi Cuerpo, Aprendizaje, Chat IA) que traduzca la data médica de IoT a íconos de estado y que cuente con un Modo Compañero sincronizado.
-- **Nuestros usuarios iniciales son (o serán):** mujeres gestantes primerizas y sus parejas, con acceso a smartphones, que buscan reducir la ansiedad del embarazo mediante tecnología amigable.
-- **El valor principal que un usuario quiere obtener de nuestro servicio es:** paz mental, validación emocional y respuestas inmediatas en cualquier momento del día.
-- **Los usuarios también pueden obtener estos beneficios adicionales:** empoderamiento del padre/acompañante, celebración de hitos del bebé, educación contextualizada y alertas tempranas de emergencia.
-- **Adquiriremos a la mayoría de nuestros usuarios a través de:** estrategias de marketing digital enfocadas en comunidades de futuros padres, redes sociales y campañas centradas en el apoyo emocional y de pareja.
-- **Ganaremos dinero mediante:** planes de suscripción mensual o anual para habilitar el uso avanzado de la IA y el monitoreo de datos IoT.
-- **Nuestra competencia principal en el mercado será:** aplicaciones genéricas de seguimiento de embarazo que solo muestran el tamaño del bebé, pero carecen de soporte IA, lectura IoT en tiempo real o funciones de involucramiento para el padre.
-- **Les superaremos debido a:** nuestra propuesta centrada en el soporte conversacional 24/7, la interfaz "sin estrés" (sistema de semáforo) y la inclusión activa del acompañante.
-- **El mayor riesgo para nuestro producto es:** la desconfianza inicial hacia las respuestas generadas por Inteligencia Artificial y el temor a que el triage automático no detecte una emergencia a tiempo.
+| Dato | Valor |
+| :--- | :--- |
+| Nombre del archivo | `upc-pre-202620-1acc0238-13984-fetusmart-about-the-team-tb2.mp4` |
+| URL (Microsoft Stream / OneDrive) | [COMPLETAR] |
+| URL (YouTube) | https://youtu.be/bWgQ2mivwBs |
+| Duración | [COMPLETAR] |
 
-**User Assumptions (Madre Gestante)**
+# Glosario
 
-- **¿Quién es la usuaria?** Mujeres embarazadas, especialmente primerizas, que buscan contención emocional, respuestas rápidas y un seguimiento de su embarazo que no genere ansiedad.
-- **¿Dónde encaja nuestro producto en su vida?** En su día a día como un centro de control amigable que consulta para resolver dudas de rutina, registrar sus síntomas y enviar notificaciones rápidas a su pareja.
-- **¿Qué problemas resuelve nuestro producto?** La ansiedad por falta de información a deshoras, el estrés de interpretar datos médicos complejos y la dificultad de pedir pequeños favores o expresar malestares a su acompañante sin sentirse una carga.
-- **¿Cuándo y cómo se utiliza nuestro producto?** De forma recurrente mediante una navegación por "Bottom Bar", usando el chatbot ante dudas, leyendo las píldoras de autoestima diarias y registrando datos en "Mi Cuerpo".
-- **¿Qué características son importantes?** Asistente IA 24/7, Triage inteligente de seguridad, alertas "Pasa la Voz", sistema de semáforo para IoT, e hitos del bebé.
-- **¿Cómo debería verse y comportarse nuestro producto?** Debe ser visualmente cálido, tranquilizador, con ilustraciones empáticas y un sistema de notificaciones celebratorio y validador.
+| Término | Definición |
+| :--- | :--- |
+| a11y | Abreviatura de *accessibility*. Prácticas para que el producto pueda ser usado por personas con distintas capacidades. |
+| API REST | Interfaz que expone recursos mediante URLs y verbos HTTP (GET, POST, PUT, DELETE). Los Web Services de HelpMom son una API REST. |
+| APK | Archivo de instalación de una app Android. |
+| ARCO | Derechos de Acceso, Rectificación, Cancelación y Oposición sobre los datos personales (Ley N.° 29733 del Perú). |
+| Bounded Context | En DDD, límite dentro del cual un modelo de dominio y su lenguaje tienen un significado único. |
+| C4 Model | Forma de diagramar la arquitectura en niveles: contexto, contenedores, componentes y código. |
+| Clean Architecture | Organización del código en capas (Domain, Application, Infrastructure y Api) donde el dominio no depende de la infraestructura. |
+| Conventional Commits | Convención para escribir mensajes de commit con un tipo (`feat`, `fix`, `docs`…) y una descripción. |
+| DDD (Domain-Driven Design) | Enfoque de diseño que organiza el software alrededor del dominio del negocio y de su lenguaje. |
+| Endpoint | Dirección de la API que atiende una acción concreta, por ejemplo `POST /api/alerts`. |
+| FCF | Frecuencia cardiaca fetal, en latidos por minuto. |
+| Firebase App Distribution | Servicio de Google para entregar versiones de prueba de una app a un grupo de testers. |
+| FPP | Fecha probable de parto. |
+| FUM | Fecha de la última menstruación. Se usa para calcular la semana de gestación. |
+| Gherkin | Lenguaje para escribir escenarios de aceptación con la estructura Given, When y Then. |
+| GitFlow | Modelo de ramas con `main`, `develop`, `feature/*`, `release/*` y `hotfix/*`. |
+| Heurística | Principio general de usabilidad que se usa para evaluar una interfaz, por ejemplo "visibilidad del estado del sistema". |
+| i18n | Abreviatura de *internationalization*. Preparar el producto para mostrarse en varios idiomas. |
+| JWT (JSON Web Token) | Token firmado que identifica a la usuaria y su rol en cada petición a la API. En HelpMom dura 60 minutos. |
+| Jetpack Compose | Framework declarativo de Google para construir interfaces nativas en Android con Kotlin. |
+| Flutter | Framework de Google para construir apps multiplataforma con Dart. |
+| Landing Page | Sitio web que presenta el producto a los visitantes. |
+| Modo Compañero | Experiencia del acompañante: ve un resumen del embarazo sin datos clínicos, recibe alertas y tips. |
+| OpenAPI / Swagger | Especificación y herramienta para documentar una API REST y probarla desde el navegador. |
+| Pasa la Voz | Alerta rápida de un toque con la que la gestante avisa a su pareja que necesita algo (antojo, cansancio o dolor, "ven un momento"). |
+| Semáforo | Indicador de color (verde, amarillo o rojo) que resume el resultado de una medición sin mostrar números al acompañante. |
+| Semantic Versioning | Convención para numerar versiones como `MAJOR.MINOR.PATCH`. |
+| SOS | Alerta urgente al acompañante. Se crea de forma automática cuando una medición sale en rojo o el triage detecta una señal de alarma. |
+| Sprint | Iteración de trabajo con un objetivo y una duración fija. |
+| Story Point | Unidad relativa para estimar el esfuerzo de una user story. |
+| Triage | Clasificación de la urgencia de un mensaje: autocuidado, contactar al equipo de salud o emergencia. |
+| Velocity | Cantidad de story points que el equipo puede completar en un sprint. |
+| WCAG 2.1 | Pautas de accesibilidad web del W3C. Exigen, por ejemplo, un contraste de al menos 4.5:1 en el texto normal. |
 
-**User Assumptions (Padre / Acompañante)**
+# Bibliografía
 
-- **¿Quién es el usuario?** Parejas o acompañantes de las gestantes que desean involucrarse proactivamente pero no saben exactamente cómo ayudar.
-- **¿Dónde encaja nuestro producto en su vida?** Como una guía diaria en su smartphone que revisan por las mañanas o cuando reciben una alerta de su pareja.
-- **¿Qué problemas resuelve nuestro producto?** La desinformación sobre los cambios físicos y hormonales de la madre, y la sensación de ser un "espectador" durante el embarazo.
-- **¿Cuándo y cómo se utiliza nuestro producto?** A través del "Modo Compañero", recibiendo tips diarios y reaccionando a las alertas de la madre.
-- **¿Qué características son importantes?** Tips accionables ("¿Cómo ayudar hoy?"), traducción de cambios hormonales, resumen del estado del bebé y recepción de notificaciones de la madre.
+Las referencias se organizan según las categorías del Anexo G del enunciado. Los artículos marcados con (*) son los papers de fuentes académicas Q1 o Q2 publicados en los últimos dos años: dos del dominio del problema y dos sobre técnicas aplicadas en el desarrollo de las aplicaciones móviles.
 
-**User Outcomes**
+## Dominio de negocio
 
-- **Reducción drástica de la ansiedad:** Al recibir respuestas 24/7 del asistente IA y ver el estado de salud traducido a colores amigables, las madres sentirán mayor paz mental.
-- **Fortalecimiento del vínculo de pareja:** Los acompañantes sabrán exactamente cómo apoyar día a día gracias a los microconsejos prácticos.
-- **Prevención y seguridad:** El Triage Inteligente detectará palabras clave de riesgo y derivará a las madres a emergencias reales de manera oportuna.
-- **Soporte emocional continuo:** Las píldoras de autoestima y los hitos del bebé mantendrán a la madre motivada y validada durante los cambios corporales.
+Kim, J.-I., Lee, J. Y., & Park, S.-H. (2026). Evaluating the effectiveness of digital interventions for stress management in pregnant women: Systematic review and meta-analysis. *JMIR mHealth and uHealth, 14*, e66267. https://doi.org/10.2196/66267
 
-**Business Outcomes**
+(*) Park, S., Cho, H. Y., Park, J. Y., Chung, K., & Jhung, K. (2025). Development and evaluation of a mindfulness-based mobile intervention for perinatal mental health: Randomized controlled trial. *Journal of Medical Internet Research, 27*, e56601. https://doi.org/10.2196/56601
 
-- **Conversión de prueba gratuita a planes pagos:** Se espera que al menos un 35% de los usuarios que prueben el chat de IA pasen al Plan Cuidado Integral.
-- **Retención mensual mayor al 60%:** El contenido dinámico semanal y las notificaciones de hitos asegurarán el uso recurrente a lo largo de los 9 meses.
-- **Recomendación (Boca a boca):** Que el 80% de las parejas usuarias afirmen que HelpMom mejoró su comunicación y tranquilidad durante el proceso.
-- **Alianzas tecnológicas:** Establecer convenios con proveedores de hardware IoT (pulseras/monitores) en los primeros seis meses.
+Salgado-Contreras, R. M., Torres-Chauca, M. L., Salazar-Campos, R. M., Bolívar-Renón, J. L., Quispe-Alosilla, Y., & Chilipio-Chiclla, M. A. (2023). Nivel de ansiedad según el trimestre del embarazo en un establecimiento de salud de atención primaria. *Ginecología y Obstetricia de México, 91*(7), 469–478.
 
-**Features Assumptions**
+(*) Teague, S. J., Shatte, A. B. R., Fuller-Tyszkiewicz, M., & Hutchinson, D. M. (2025). Mobile app-based intervention for paternal perinatal depression, anxiety, and stress: A randomised controlled trial. *Journal of Affective Disorders, 382*, 325–335. https://doi.org/10.1016/j.jad.2025.04.075
 
-- Flujo de Autenticación unificado con redirección automática por roles (Madre/Acompañante).
-- Arquitectura de navegación "Bottom Bar" (Inicio, Mi Cuerpo, Aprendizaje, Asistente IA).
-- Asistente IA (Chatbot 24/7) para dudas de rutina.
-- Triage Inteligente con modal de emergencia (pantalla roja y botón de llamada directa).
-- Interpretación IoT mediante Sistema de Semáforo (tarjetas de estado con íconos y colores).
-- Modo Compañero mediante sincronización por código QR.
-- Alertas Rápidas ("Pasa la Voz") predefinidas.
-- Notificaciones de "Píldoras de Autoestima" e "Hitos del bebé".
-- Guía diaria ("Tips para Papá") con acciones concretas de apoyo.
+## Métodos y técnicas de ingeniería de software
 
+(*) Alduhailan, H. W., Alshamari, M. A., & Wahsheh, H. A. M. (2025). A comprehensive comparison and evaluation of AI-powered healthcare mobile applications' usability. *Healthcare, 13*(15), 1829. https://doi.org/10.3390/healthcare13151829
 
-#### 1.2.2.3. Lean UX Hypothesis Statements
+Brown, S. (s.f.). *The C4 model for visualising software architecture*. https://c4model.com
 
-Las siguientes hipótesis buscan responder al problema planteado: la incertidumbre constante que viven las madres gestantes y sus acompañantes durante el embarazo. Cada hipótesis sigue la estructura *Creemos que [hacer esto] para [estas personas] logrará [este resultado]. Sabremos que esto es cierto cuando veamos [este feedback del mercado]*, e incluye indicadores cuantitativos y cualitativos para su validación.
+Conventional Commits. (s.f.). *Conventional Commits 1.0.0*. https://www.conventionalcommits.org/en/v1.0.0/
 
-- **Creemos que** ofrecer un asistente conversacional disponible las 24 horas, con respuestas adaptadas a la semana de gestación, **para** madres gestantes primerizas, **logrará** que resuelvan sus dudas cotidianas en el momento en que surgen, sin quedarse con la incertidumbre hasta su próximo control.
-  **Sabremos que esto es cierto cuando veamos** que al menos el 70 % de las usuarias activas realiza 3 o más consultas por semana durante el primer mes, y que en las entrevistas de seguimiento manifiestan haber dejado de buscar sus síntomas en internet.
+Driessen, V. (2010). *A successful Git branching model*. https://nvie.com/posts/a-successful-git-branching-model/
 
-- **Creemos que** mostrar el estado del bebé mediante indicadores visuales simples (verde, amarillo o rojo), en lugar de valores numéricos, **para** madres gestantes que monitorean a su bebé desde casa, **logrará** que se sientan tranquilas respecto al bienestar del bebé.
-  **Sabremos que esto es cierto cuando veamos** que el nivel de ansiedad autorreportado (escala del 1 al 5, medido al ingresar y a las 4 semanas de uso) disminuye en al menos 1 punto en el 60 % de las usuarias, y que describen la consulta del estado del bebé con términos como "tranquilidad" o "alivio".
+Evans, E. (2003). *Domain-driven design: Tackling complexity in the heart of software*. Addison-Wesley.
 
-- **Creemos que** entregar un consejo diario accionable y una explicación sin tecnicismos de los cambios de cada semana **para** acompañantes primerizos **logrará** que sepan qué está ocurriendo en el embarazo y cómo apoyar a su pareja cada día.
-  **Sabremos que esto es cierto cuando veamos** que al menos el 60 % de los acompañantes vinculados marca 4 o más consejos como realizados por semana, y que en las entrevistas de seguimiento dejan de describir su rol como el de un "espectador".
+Galavi, Z., Norouzi, S., & Khajouei, R. (2024). Heuristics used for evaluating the usability of mobile health applications: A systematic literature review. *Digital Health, 10*. https://doi.org/10.1177/20552076241253539
 
-- **Creemos que** permitir que la madre comunique una necesidad cotidiana (náuseas, antojo, descanso) con un solo toque **para** madres gestantes y sus acompañantes **logrará** que la pareja conozca a tiempo cómo se siente la madre, sin preguntas repetitivas ni molestias soportadas en silencio.
-  **Sabremos que esto es cierto cuando veamos** que el 80 % de las alertas enviadas son confirmadas por el acompañante en menos de 15 minutos, y que las madres reportan en encuestas que expresan con mayor frecuencia sus malestares a su pareja.
+Gothelf, J., & Seiden, J. (2021). *Lean UX: Designing great products with agile teams* (3.ª ed.). O'Reilly Media.
 
-- **Creemos que** detectar señales de riesgo en las consultas de la madre y orientarla de inmediato hacia atención médica **para** madres gestantes **logrará** que sepan con claridad cuándo una situación requiere acudir a emergencias y cuándo es una molestia normal del embarazo.
-  **Sabremos que esto es cierto cuando veamos** que, en pruebas de usabilidad con escenarios simulados, al menos el 90 % de las participantes identifica correctamente cuándo debe acudir a un centro de salud, y que califican su confianza en la orientación recibida con un promedio de 4 o más sobre 5.
+Nielsen, J. (2024). *10 usability heuristics for user interface design*. Nielsen Norman Group. https://www.nngroup.com/articles/ten-usability-heuristics/
 
-## Segmentos Objetivo
+Preston-Werner, T. (s.f.). *Semantic Versioning 2.0.0*. https://semver.org
 
-### Segmento objetivo #1: Madres gestantes peruanas de entre 18 a 35 años de edad
+Schwaber, K., & Sutherland, J. (2020). *The Scrum Guide*. https://scrumguides.org
 
-- **Descripción:** Este segmento objetivo está compuesto por mujeres embarazadas, especialmente primerizas, que buscan apoyo inmediato, reducción de estrés y un seguimiento amigable de su gestación a través de su smartphone, sin sentirse abrumadas por datos médicos complejos.
-- **Aspectos demográficos:** Sexo: Femenino. Edades: Mayormente entre 18 y 35 años. Nivel socioeconómico: Clases B y C (media-alta y media).
-- **Aspectos geográficos:** Nacionalidad: Peruana. Zona geográfica en la que vive: Urbana. Departamento: Lima y Callao.
-- **Aspectos psicográficos:** Valoran el autocuidado, la conexión emocional con su bebé y la contención. Se sienten abrumadas por la terminología médica y buscan herramientas visualmente cálidas que celebren sus hitos. Desean sentirse acompañadas y validadas frente a los cambios de su cuerpo.
-- **Necesidades:** Requieren respuestas a dudas rutinarias a cualquier hora (madrugadas), monitoreo de salud que no genere pánico, y una forma sencilla de comunicar sus necesidades físicas (antojos, cansancio, dolores) a su pareja sin sentir que son una carga.
-- **Requisitos:** Buscan una plataforma móvil confiable, estéticamente tranquilizadora, que filtre lo urgente de lo normal y que centralice sus registros, lecturas de sensores y conexión con su pareja.
-- **Objetivo:** Vivir un embarazo seguro, validado emocionalmente y con la menor incertidumbre posible, apoyándose en la IA y en la participación activa de su pareja.
+(*) Sharma, S., & Kumar, B. A. (2025). A systematic review of user-based usability testing practices in self-care mHealth apps. *Digital Health, 11*. https://doi.org/10.1177/20552076251374184
 
-### Segmento objetivo #2: Padres y acompañantes peruanos de entre 18 a 40 años de edad
+World Wide Web Consortium. (2018). *Web Content Accessibility Guidelines (WCAG) 2.1*. https://www.w3.org/TR/WCAG21/
 
-- **Descripción:** Este segmento objetivo está compuesto por las parejas o acompañantes directos de las gestantes, quienes desean involucrarse de forma proactiva en el proceso del embarazo, pero a menudo carecen de conocimientos técnicos, médicos o guía práctica sobre cómo ser de utilidad en el día a día.
-- **Aspectos demográficos:** Sexo: Mayormente masculino (padres), aunque incluye a cualquier acompañante de confianza. Edades: Mayormente entre 18 y 40 años. Nivel socioeconómico: Clases B y C.
-- **Aspectos geográficos:** Nacionalidad: Peruana. Zona geográfica en la que vive: Urbana. Departamento: Lima y Callao.
-- **Aspectos psicográficos:** Quieren ser útiles y brindar apoyo, pero a veces se sienten desorientados o excluidos ante los cambios hormonales y físicos de su pareja. Valoran la información directa, práctica, accionable ("al grano") y sin rodeos médicos.
-- **Necesidades:** Entender el desarrollo del bebé y los síntomas de su pareja semana a semana, recibir sugerencias concretas de cómo ayudar (hacer la cena, dar un masaje, preparar el bolso), y mantener una comunicación rápida para atender las necesidades de la madre.
-- **Requisitos:** Buscan una interfaz adaptada a su rol (Modo Compañero) que no invada la privacidad clínica de la madre, pero que les envíe alertas, tips diarios en notificaciones push y un resumen visual del estado del bebé.
-- **Objetivo:** Convertirse en un soporte activo, informado y empático, fortaleciendo el vínculo de pareja, aliviando la carga de la madre y preparándose adecuadamente para la llegada del bebé.
+## Lenguajes, frameworks y herramientas
+
+Android Developers. (s.f.). *Jetpack Compose*. https://developer.android.com/compose
+
+Android Developers. (s.f.). *Guide to app architecture*. https://developer.android.com/topic/architecture
+
+Cucumber. (s.f.). *Gherkin reference*. https://cucumber.io/docs/gherkin/reference/
+
+Dart. (s.f.). *Effective Dart*. https://dart.dev/effective-dart
+
+Firebase. (s.f.). *Firebase App Distribution*. https://firebase.google.com/docs/app-distribution
+
+Flutter. (s.f.). *Flutter documentation*. https://docs.flutter.dev
+
+Google. (s.f.). *Google HTML/CSS style guide*. https://google.github.io/styleguide/htmlcssguide.html
+
+Google. (s.f.). *Google TypeScript style guide*. https://google.github.io/styleguide/tsguide.html
+
+Kotlin. (s.f.). *Coding conventions*. https://kotlinlang.org/docs/coding-conventions.html
+
+Microsoft. (s.f.). *ASP.NET Core documentation*. https://learn.microsoft.com/aspnet/core
+
+Microsoft. (s.f.). *Common C# code conventions*. https://learn.microsoft.com/dotnet/csharp/fundamentals/coding-style/coding-conventions
+
+OpenAPI Initiative. (2021). *OpenAPI Specification v3.1.0*. https://spec.openapis.org/oas/v3.1.0
+
+Render. (s.f.). *Render documentation*. https://render.com/docs
+
+Structurizr. (s.f.). *Structurizr documentation*. https://docs.structurizr.com
+
+Vercel. (s.f.). *Next.js documentation*. https://nextjs.org/docs
+
+# Anexos
+
+## Anexo A. Videos de Exposiciones
+
+| Entrega | Video de exposición | Enlace |
+| :--- | :--- | :--- |
+| AV1 | `upc-pre-202620-1acc0238-13984-fetusmart-expo-av1.mp4` | [COMPLETAR] |
+| TB1 | `upc-pre-202620-1acc0238-13984-fetusmart-expo-tb1.mp4` | [COMPLETAR] |
+| AV2 | `upc-pre-202620-1acc0238-13984-fetusmart-expo-av2.mp4` | [COMPLETAR] |
+| TB2 | `upc-pre-202620-1acc0238-13984-fetusmart-expo-tb2.mp4` | [COMPLETAR] |
+
+## Anexo B. Ética y responsabilidad profesional
+
+Los términos y condiciones de HelpMom están disponibles en tres lugares:
+
+- **Landing Page:** en la página https://help-mom-landing-page.vercel.app/terminos, enlazada desde el footer ("Términos y condiciones" y "Política de privacidad").
+- **App Mamá:** antes de crear la cuenta, la gestante debe marcar dos casillas: una para aceptar los términos y otra para el uso de sus datos de salud. Sin las dos, el botón "Aceptar y continuar" no se habilita.
+- **App Acompañante:** antes de crear la cuenta, con una sección de compromiso ético.
+
+Al redactarlos aplicamos los principios del Código de Ética de Ingeniería de Software de ACM/IEEE y del Código de Ética del Colegio de Ingenieros del Perú:
+
+| Principio | Cómo se aplica en HelpMom |
+| :--- | :--- |
+| Interés público | Los términos aclaran que HelpMom no reemplaza al médico ni es un servicio de emergencias. Ante una señal de alarma, la app indica llamar al 106. |
+| Cliente y usuario | Solo se guardan los datos que la app necesita. El acompañante nunca ve las mediciones, los síntomas ni las conversaciones de la gestante. |
+| Producto | Los términos y la landing describen lo que el producto hace hoy. Por eso se aclaró que las mediciones son simuladas y se quitó "estado de ánimo", que la app no registra. |
+| Juicio profesional | El asistente no diagnostica: orienta y, ante una señal de alarma, deriva a atención médica. |
+| Privacidad | La gestante puede desvincular a su acompañante en cualquier momento, y los derechos ARCO se ejercen escribiendo al correo del equipo. |
+| Transparencia del proceso | El proceso de ingeniería es visible en los repositorios públicos de GitHub, con commits, Pull Requests y este informe. |
+
+## Anexo C. Internacionalización y accesibilidad
+
+**Accesibilidad (a11y)**
+
+| Producto | Medidas aplicadas |
+| :--- | :--- |
+| Landing Page | Etiquetas semánticas, atributos ARIA (`aria-label` en enlaces e íconos, `aria-expanded` en el menú y en las preguntas frecuentes), contraste de 5.4:1 en el color principal, áreas de clic de al menos 44 px en el footer y `lang="es"` en el documento. |
+| App Mamá | Áreas táctiles de 48 dp, contraste de 4.5:1 en textos ámbar y secundarios, vista de éxito tras cada acción y flecha atrás alineada con el título. |
+| App Acompañante | Áreas táctiles de 48 dp, mensajes de confirmación y avisos claros cuando no hay conexión o el servidor está despertando. |
+
+**Internacionalización (i18n)**
+
+| Producto | Estado |
+| :--- | :--- |
+| Landing Page | Textos en español latinoamericano (es_419). [COMPLETAR: versión en inglés (en_US) como idioma por defecto] |
+| Web Services | Los mensajes de error (`detail` de `problem+json`) están en español. Los nombres de endpoints, campos y enums están en inglés. [COMPLETAR: mensajes en en_US por defecto] |
+| App Mamá y App Acompañante | Textos en español latinoamericano (es_419). [COMPLETAR: recursos en en_US como idioma por defecto] |
+
+## Anexo D. Repositorios y productos desplegados
+
+| Producto | Repositorio | Despliegue |
+| :--- | :--- | :--- |
+| Informe | https://github.com/HelpMom-Mobile-Grupo2/helpmom-report | — |
+| Landing Page | https://github.com/HelpMom-Mobile-Grupo2/HelpMom-LandingPage | https://help-mom-landing-page.vercel.app |
+| Web Services | https://github.com/HelpMom-Mobile-Grupo2/HelpMom-Backend | https://helpmom-backend.onrender.com/swagger |
+| App Mamá (Android) | https://github.com/HelpMom-Mobile-Grupo2/AppAndroid | [COMPLETAR: enlace de Firebase App Distribution] |
+| App Acompañante (Flutter) | https://github.com/HelpMom-Mobile-Grupo2/AppFlutter | [COMPLETAR: enlace de Firebase App Distribution] |
