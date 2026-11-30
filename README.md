@@ -174,10 +174,7 @@ En el Sprint 1 se trabajaron cuatro aspectos: la Landing Page, los Web Services 
 
 El objetivo del Sprint 1 fue dejar publicada la Landing Page y validar con pruebas unitarias las reglas de negocio más importantes del dominio: el cálculo de la semana gestacional y la clasificación del semáforo.
 
-> [COMPLETAR: captura del tablero de Trello del Sprint 1 → subir como `assets/trello-sprint1.png` y descomentar la línea de abajo]
-<!-- ![Tablero del Sprint 1 en Trello](./assets/trello-sprint1.png) -->
-
-URL pública del tablero: [COMPLETAR: URL pública del tablero de Trello]
+El seguimiento de las tareas se hizo en Trello. La captura del tablero se presenta en el Sprint Backlog 3 (sección 4.2.3.3), que reúne la evidencia de la entrega final.
 
 | Sprint # | Sprint 1 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -321,10 +318,7 @@ Los aspectos del Sprint 2 fueron los Web Services, la App Mamá (Android), la Ap
 
 El objetivo del Sprint 2 fue tener el flujo completo entre la gestante y su acompañante funcionando sobre el backend desplegado.
 
-> [COMPLETAR: captura del tablero de Trello del Sprint 2 → subir como `assets/trello-sprint2.png` y descomentar la línea de abajo]
-<!-- ![Tablero del Sprint 2 en Trello](./assets/trello-sprint2.png) -->
-
-URL pública del tablero: [COMPLETAR: URL pública del tablero de Trello]
+El seguimiento de las tareas se hizo en Trello. La captura del tablero se presenta en el Sprint Backlog 3 (sección 4.2.3.3), que reúne la evidencia de la entrega final.
 
 | Sprint # | Sprint 2 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -606,7 +600,7 @@ Repositorio: https://github.com/HelpMom-Mobile-Grupo2/HelpMom-Backend. Commits d
 
 #### 4.2.2.8. Software Deployment Evidence for Sprint Review
 
-En el Sprint 2 se desplegó el backend en Render:
+En el Sprint 2 se hizo el primer despliegue del backend en Render, para que las dos apps se integraran contra un servidor real desde el inicio:
 
 1. Se creó la cuenta del equipo en Render y una base de datos PostgreSQL.
 2. Se creó el Web Service desde el repositorio `HelpMom-Backend` con runtime Docker, usando el `Dockerfile` multi-stage (commit `1aee76f`).
@@ -631,7 +625,7 @@ En el Sprint 2 el equipo priorizó pasar de la arquitectura del Capítulo II a u
 
 #### 4.2.3.1. Sprint Planning 3
 
-El Sprint 3 es el sprint de release del TB2. No se agregaron módulos nuevos al backend. El trabajo se concentró en la calidad de las apps, en la parte legal y ética, en la versión final de la Landing Page y en la distribución de los APK.
+El Sprint 3 es el sprint de release del TB2. No se agregaron módulos nuevos al backend. El trabajo se organizó en cinco frentes: el despliegue de producción del backend, la App Mamá, la App Acompañante, la arquitectura y documentación, y la difusión del producto.
 
 | Sprint # | Sprint 3 |
 | :--- | :--- |
@@ -645,52 +639,53 @@ El Sprint 3 es el sprint de release del TB2. No se agregaron módulos nuevos al 
 | **Sprint 2 Retrospective Summary** | Lo que funcionó: el contrato de API escrito y las pruebas automatizadas, que permitieron cambiar el backend sin romper las apps. A mejorar: repartir mejor los commits entre los integrantes, usar siempre ramas `feature/*` y Pull Requests (algunos cambios se subieron directo a `main`) y escribir todos los mensajes de commit en inglés. |
 | **Sprint Goal & User Stories** | |
 | Sprint 3 Goal | **Nuestro foco** está en entregar una versión 1.0.0 de HelpMom que se pueda instalar y usar con confianza: apps más claras y accesibles, términos que reflejan lo que de verdad se guarda y una landing que muestra el producto con videos y testimonios reales. **Creemos que esto entrega** seguridad y facilidad de uso a gestantes y acompañantes, y una presentación honesta del producto a los visitantes. **Esto se confirmará cuando** las dos apps cumplan las cinco buenas prácticas de la revisión heurística del 17 de noviembre, los testers puedan instalar los APK desde Firebase App Distribution y los participantes de las entrevistas de validación completen las tareas sin ayuda. |
-| Sprint 3 Velocity | 18 story points más 42 horas de tareas técnicas (sprint de release) |
+| Sprint 3 Velocity | 18 story points (15 tareas, 55 horas estimadas; sprint de release) |
 | Sum of Story Points | 18 story points (US01, US02, US03, US04, US54, US59) |
 
 #### 4.2.3.2. Aspect Leaders and Collaborators
 
-Los aspectos del Sprint 3 fueron la usabilidad de las apps, los términos y la ética, la Landing Page, la distribución y la validación.
+Los aspectos del Sprint 3 corresponden a los cinco frentes del tablero: Backend, App Mamá (Android), App Acompañante (Flutter), Arquitectura y documentación, y Difusión.
 
-| Team Member (Last Name, First Name) | GitHub Username | Usabilidad de las apps | Términos y ética | Landing Page | Distribución (Firebase) | Validación y videos |
+| Team Member (Last Name, First Name) | GitHub Username | Backend | App Mamá (Android) | App Acompañante (Flutter) | Arquitectura y documentación | Difusión |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| Espinoza Cueva, Stephano Jose | Stephanoescu | L | C | L | L | C |
-| Moscoso Bejar, Angelo Stephano | StephanoDang | C | - | - | C | C |
-| Paredes Davila, Jose Adrian | joseadro09 | C | - | C | - | C |
-| Rivera Ayala, Gabriel Alejandro | [COMPLETAR: usuario de GitHub] | - | L | - | C | C |
-| Hancco Poma, Keyner Ivan | 1Kanan2 | C | C | C | - | L |
+| Espinoza Cueva, Stephano Jose | Stephanoescu | L | C | L | C | L |
+| Moscoso Bejar, Angelo Stephano | StephanoDang | - | L | - | C | C |
+| Paredes Davila, Jose Adrian | joseadro09 | - | C | C | - | C |
+| Rivera Ayala, Gabriel Alejandro | [COMPLETAR: usuario de GitHub] | C | - | - | C | C |
+| Hancco Poma, Keyner Ivan | 1Kanan2 | - | C | C | L | C |
 
 #### 4.2.3.3. Sprint Backlog 3
 
-El Sprint 3 se centró en corregir lo encontrado en la revisión heurística, alinear los términos con lo que hacen las apps y cerrar la Landing Page para el release.
+Para organizar el último sprint usamos un tablero de Trello con cinco columnas: Backlog del Sprint 3, To Do, In Progress, Testing / Validación y Done. Cada tarea fue una tarjeta con su descripción y un checklist de subtareas, y en el título llevaba entre corchetes el frente al que pertenecía ([Backend], [Android], [Flutter], [Doc], [Video], [Presentación]). Así pudimos ver en todo momento qué faltaba y quién avanzaba en cada parte.
 
-> [COMPLETAR: captura del tablero de Trello del Sprint 3 → subir como `assets/trello-sprint3.png` y descomentar la línea de abajo]
-<!-- ![Tablero del Sprint 3 en Trello](./assets/trello-sprint3.png) -->
+En este sprint cerramos 15 tareas. Al cierre, todas las tarjetas quedaron en Done con sus checklists completos:
+
+![Tablero de Trello del Sprint 3 con las 15 tareas en Done](./assets/trello-sprint3.png)
 
 URL pública del tablero: [COMPLETAR: URL pública del tablero de Trello]
 
 | Sprint # | Sprint 3 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
 | **User Story Id** | **User Story Title** | **Work-Item Id** | **Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
-| US01 | Conocer la propuesta de valor de HelpMom | T28 | Hero y sección "El problema" | Hero con un mensaje claro y el dato de ansiedad prenatal con su fuente. | 4 | Espinoza Cueva, Stephano Jose | Done |
-| US01 | Conocer la propuesta de valor de HelpMom | T29 | "Cómo funciona" y apps | Explicar los pasos de uso y las dos apps (mamá y acompañante). | 4 | Paredes Davila, Jose Adrian | Done |
-| US03 | Consultar testimonios de otras familias | T30 | Testimonios y videos | Tres testimonios de las entrevistas y los videos About the Product y About the Team. | 4 | Hancco Poma, Keyner Ivan | Done |
-| US02 | Comparar los planes disponibles | T31 | Planes honestos | Plan Básico gratis y Plan Cuidado Integral con beneficios que existen en la app. | 2 | Espinoza Cueva, Stephano Jose | Done |
-| US04 | Consultar preguntas frecuentes sobre seguridad | T32 | Enlaces y FAQ | Corregir los enlaces que apuntaban a "#", y quitar "estado de ánimo" de la landing y de los términos. | 3 | Hancco Poma, Keyner Ivan | Done |
-| — | Términos y privacidad | T33 | Página `/terminos` | Términos y política de privacidad con los datos que guarda y muestra cada app, y derechos ARCO por correo. | 5 | Rivera Ayala, Gabriel Alejandro | Done |
-| — | Términos y privacidad | T34 | Doble consentimiento en Android | Pantalla de términos completa con consentimiento de uso y de datos de salud. | 4 | Rivera Ayala, Gabriel Alejandro | Done |
-| — | Términos y privacidad | T35 | Compromiso ético en Flutter | Sección de compromiso ético ACM/IEEE y CIP en los términos del acompañante. | 2 | Rivera Ayala, Gabriel Alejandro | Done |
-| — | Revisión heurística | T36 | Revisión del 17 de noviembre | Revisar las dos apps con cinco buenas prácticas (área táctil, vista de éxito, contraste, botón atrás y HTTPS). | 4 | Hancco Poma, Keyner Ivan | Done |
-| US59 | Ajustar el tamaño de texto y contraste | T37 | Contraste y área táctil en Android | Contraste de 4.5:1 en textos ámbar y secundarios, y avatar de 48 dp. | 4 | Moscoso Bejar, Angelo Stephano | Done |
-| — | Revisión heurística | T38 | Vista de éxito y botón atrás en Android | Pantalla de éxito tras síntoma, "Pasa la Voz" y configurar embarazo, y flecha atrás en Perfil y en el detalle de artículo. | 5 | Moscoso Bejar, Angelo Stephano | Done |
-| US54 | Consultar y editar mi perfil | T39 | Confirmaciones en el perfil (Flutter) | Avisar "Teléfono guardado" y "Teléfono eliminado". | 2 | Paredes Davila, Jose Adrian | Done |
-| — | Distribución | T40 | Firebase App Distribution | Generar los APK firmados, subirlos, invitar a los testers y poner el enlace en la landing. | 4 | Espinoza Cueva, Stephano Jose | In Process |
-| — | Validación | T41 | Entrevistas y videos | Grabar las entrevistas de validación y el video App Validation. | 10 | Hancco Poma, Keyner Ivan | In Process |
-| — | Documentación del sprint | T42 | Informe del Sprint 3 | Redactar la sección 4.2.3, la validación y las secciones finales del informe. | 8 | Hancco Poma, Keyner Ivan | To-Review |
+| — | Despliegue de producción | T28 | [Backend] Desplegar API .NET 8 en Render con Swagger y /health | Checklist 3/3: servicio Docker en Render, documentación pública en `/swagger` y endpoint `/health` para monitorear la API. | 4 | Espinoza Cueva, Stephano Jose | Done |
+| — | Despliegue de producción | T29 | [Backend] Evidencia de HTTPS | Verificar el certificado SSL de Render y que las dos apps solo llamen a la API por HTTPS. | 1 | Rivera Ayala, Gabriel Alejandro | Done |
+| US59 | Ajustar el tamaño de texto y contraste | T30 | [Android] Arreglar pendientes de buenas prácticas | Área táctil de 48 dp, vistas de éxito, contraste de 4.5:1 y botón atrás alineado con el título. | 6 | Moscoso Bejar, Angelo Stephano | Done |
+| — | Validación de la App Mamá | T31 | [Android] Validar flujo completo de la app de la mamá contra Render | Checklist 5/5: recorrer el flujo completo de la gestante contra el backend en producción. | 4 | Moscoso Bejar, Angelo Stephano | Done |
+| US45 / US48 / US42 | Resumen, alertas y tips del acompañante | T32 | [Flutter] Corregir cargas infinitas en Inicio, Alertas y Guía | Checklist 5/5: las tres pantallas dejan de quedarse cargando cuando el servidor tarda en responder. | 5 | Espinoza Cueva, Stephano Jose | Done |
+| US54 | Consultar y editar mi perfil | T33 | [Flutter] Mensaje de éxito al guardar el teléfono | Confirmar "Teléfono guardado" y avisar "Teléfono eliminado" al borrarlo. | 1 | Paredes Davila, Jose Adrian | Done |
+| — | Distribución | T34 | [Flutter] Distribuir el APK con Firebase App Distribution | Generar el APK de release, subirlo a Firebase e invitar a los testers. | 2 | Espinoza Cueva, Stephano Jose | Done |
+| — | Arquitectura | T35 | [Doc] Diagramas C4 en Structurizr DSL | Modelar las vistas de contexto, contenedores, componentes y despliegue. | 4 | Hancco Poma, Keyner Ivan | Done |
+| — | Documentación | T36 | [Doc] Brief técnico de la entrega final | Resumir la arquitectura, los servicios, el despliegue y las funciones de cada app. | 2 | Hancco Poma, Keyner Ivan | Done |
+| — | Documentación | T37 | [Doc] Reporte de buenas prácticas (Hit Targets, UI, Contraste, Usabilidad, SSL) | Revisar las dos apps con las cinco buenas prácticas y registrar qué cumple cada una. | 3 | Hancco Poma, Keyner Ivan | Done |
+| US01 / US02 / US03 / US04 | Propuesta de valor, planes, testimonios y FAQ | T38 | [Landing] Publicar la landing con videos, testimonios y términos | Landing en Next.js con el hero, "El problema", "Cómo funciona", planes, testimonios, los dos videos y la página `/terminos`. | 8 | Espinoza Cueva, Stephano Jose | Done |
+| — | Términos y privacidad | T39 | [Legal] Términos y condiciones de la landing y las apps | Alinear los términos con los datos que guarda cada app, doble consentimiento en Android y compromiso ético ACM/IEEE y CIP en Flutter. | 4 | Rivera Ayala, Gabriel Alejandro | Done |
+| — | Difusión | T40 | [Video] About the Product | Grabar, editar y publicar en YouTube el video del producto. | 4 | Paredes Davila, Jose Adrian | Done |
+| — | Difusión | T41 | [Video] About the Team | Grabar, editar y publicar en YouTube el video del equipo. | 4 | Moscoso Bejar, Angelo Stephano | Done |
+| — | Difusión | T42 | [Presentación] Presentación final del TF | Preparar la presentación para la exposición del TB2. | 3 | Hancco Poma, Keyner Ivan | Done |
 
 #### 4.2.3.4. Development Evidence for Sprint Review
 
-En el Sprint 3 se cerraron las correcciones de usabilidad de las apps, los términos y la versión final de la Landing Page. El backend no tuvo cambios: se mantuvo estable en Render.
+En el Sprint 3 se cerraron las correcciones de usabilidad de las apps, los términos y la versión final de la Landing Page. El código del backend no cambió: el trabajo fue de despliegue de producción y verificación en Render (tarjeta T28).
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
 | :--- | :---: | :---: | :--- | :--- | :---: |
@@ -703,6 +698,7 @@ En el Sprint 3 se cerraron las correcciones de usabilidad de las apps, los térm
 | HelpMom-Mobile-Grupo2/AppFlutter | main | `4e9a4f5` | feat(terms): sección de compromiso ético ACM/IEEE y CIP | — | 29/11/2026 |
 | HelpMom-Mobile-Grupo2/AppFlutter | main | `8762532` | fix(profile): confirmar teléfono guardado | — | 29/11/2026 |
 | HelpMom-Mobile-Grupo2/AppFlutter | main | `2f26211` | fix(profile): avisar "Teléfono eliminado" al borrar el número | — | 29/11/2026 |
+| HelpMom-Mobile-Grupo2/AppFlutter | main | [COMPLETAR: commit id] | [COMPLETAR: mensaje del commit que corrige las cargas infinitas en Inicio, Alertas y Guía] | Tarjeta T32 del tablero. | [COMPLETAR: fecha] |
 | HelpMom-Mobile-Grupo2/HelpMom-LandingPage | main | `aabb48e` | feat(pitch): hero con un mensaje claro | — | 29/11/2026 |
 | HelpMom-Mobile-Grupo2/HelpMom-LandingPage | main | `56308b0` | feat(pitch): sección "El problema" antes de Funciones | — | 29/11/2026 |
 | HelpMom-Mobile-Grupo2/HelpMom-LandingPage | main | `05ab2c6` | feat(design): sección "Cómo funciona" y apps para mamá y acompañante | — | 29/11/2026 |
@@ -718,6 +714,11 @@ En el Sprint 3 se cerraron las correcciones de usabilidad de las apps, los térm
 #### 4.2.3.5. Testing Suite Evidence for Sprint Review
 
 En el Sprint 3 no se agregaron funcionalidades nuevas al backend, así que su suite (65 pruebas) se usa como prueba de regresión antes del release. En las apps, las correcciones de interfaz se verifican con las pruebas existentes (21 en Android y 113 en Flutter) y con una revisión manual de cada pantalla corregida.
+
+Además, el tablero tuvo una columna **Testing / Validación** por la que pasó cada tarjeta antes de llegar a Done. Las dos pruebas de punta a punta del sprint fueron:
+
+- **T31, App Mamá contra Render (checklist 5/5):** se recorrió el flujo completo de la gestante (cuenta y embarazo, vinculación, síntomas y medición, "Pasa la Voz" y SOS, y asistente) contra el backend en producción.
+- **T32, cargas infinitas en Flutter (checklist 5/5):** se comprobó que Inicio, Alertas y Guía muestran el aviso "Conectando con el servidor…" mientras Render despierta y luego cargan los datos, en vez de quedarse cargando sin fin.
 
 Los escenarios de aceptación de este sprint se derivan de la revisión heurística:
 
@@ -754,7 +755,7 @@ Feature: Terms and health data consent (US34)
 
 #### 4.2.3.6. Execution Evidence for Sprint Review
 
-Al cierre del Sprint 3, las dos apps funcionan contra el backend de Render con las correcciones de usabilidad aplicadas, y la Landing Page muestra el producto con videos, testimonios y una página de términos y privacidad.
+Al cierre del Sprint 3, las dos apps funcionan contra el backend de Render con las correcciones de usabilidad aplicadas. En la App Acompañante, Inicio, Alertas y Guía ya no se quedan cargando cuando el servidor tarda en despertar. La Landing Page muestra el producto con videos, testimonios y una página de términos y privacidad.
 
 **Landing Page (versión final)**
 
@@ -849,11 +850,13 @@ Repositorio: https://github.com/HelpMom-Mobile-Grupo2/HelpMom-Backend. Commit de
 
 Durante el Sprint 3 se hicieron estas actividades de despliegue:
 
-1. **Web Services:** se verificó el servicio en Render con `GET /health`, que responde `Healthy`, y la documentación en `/swagger`.
+1. **Web Services (tarjeta T28, checklist 3/3):** se dejó el despliegue de producción de la API .NET 8 en Render, con la documentación pública en `/swagger` y el endpoint `/health` para monitorearla, que responde `Healthy`. También se dejó evidencia de que toda la comunicación usa HTTPS, con el certificado SSL que Render asigna al dominio `helpmom-backend.onrender.com` (tarjeta T29).
 2. **Landing Page:** cada uno de los 14 commits del sprint generó un despliegue automático en Vercel desde `main`. La versión final incluye los videos de YouTube incrustados y la página `/terminos`.
-3. **Mobile Applications:** se generan los APK de release de las dos apps (`./gradlew assembleRelease` y `flutter build apk --release`), se suben a Firebase App Distribution y se invita a los testers. El enlace de invitación se coloca en la constante `FIREBASE_INVITE_URL` de la Landing Page para que el botón "Descargar" lleve a Firebase. [COMPLETAR: confirmar la fecha en que se subieron los APK y la versión publicada]
+3. **App Acompañante (tarjeta T34):** se generó el APK de release con `flutter build apk --release`, se subió a Firebase App Distribution y se invitó a los testers por correo.
+4. **App Mamá:** se validó contra el backend de producción (tarjeta T31). [COMPLETAR: si también se subió su APK a Firebase, indicarlo aquí; si no, generar el APK con `./gradlew assembleRelease` y subirlo]
+5. El enlace de invitación de Firebase se coloca en la constante `FIREBASE_INVITE_URL` de la Landing Page para que el botón "Descargar" lleve a Firebase.
 
-> [COMPLETAR: capturas de Vercel (lista de despliegues del 29/11), de Firebase App Distribution (las dos apps con su versión y los testers) y de Render → subir como `assets/vercel-sprint3.png`, `assets/firebase-app-distribution.png` y `assets/render-health.png`, y descomentar las líneas de abajo]
+> [COMPLETAR: capturas de Vercel (lista de despliegues del 29/11), de Firebase App Distribution (la app con su versión y los testers) y de Render con el candado HTTPS → subir como `assets/vercel-sprint3.png`, `assets/firebase-app-distribution.png` y `assets/render-health.png`, y descomentar las líneas de abajo]
 <!-- ![Despliegues en Vercel del Sprint 3](./assets/vercel-sprint3.png) -->
 <!-- ![Apps en Firebase App Distribution](./assets/firebase-app-distribution.png) -->
 <!-- ![Health check del backend en Render](./assets/render-health.png) -->
@@ -867,7 +870,7 @@ Durante el Sprint 3 se hicieron estas actividades de despliegue:
 
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
-En el Sprint 3 el equipo trabajó sobre la App Mamá, la App Acompañante, la Landing Page y el informe. La revisión heurística del 17 de noviembre ordenó el trabajo: cada problema encontrado se convirtió en un work-item del backlog, y antes del release se verificó que cada corrección estuviera hecha. También se revisaron juntos los términos de la landing y de las apps para que dijeran lo mismo.
+En el Sprint 3 el equipo trabajó en cinco frentes a la vez: backend, App Mamá, App Acompañante, arquitectura y documentación, y difusión. El tablero de Trello fue la referencia común: cada tarjeta tenía su checklist, y pasaba por la columna Testing / Validación antes de llegar a Done. El reporte de buenas prácticas ordenó el trabajo de las apps: cada punto pendiente se convirtió en una tarjeta, y antes del release se verificó que cada corrección estuviera hecha. Al cierre, las 15 tarjetas quedaron en Done con sus checklists completos. También se revisaron juntos los términos de la landing y de las apps para que dijeran lo mismo.
 
 > [COMPLETAR: capturas de GitHub Insights (Contributors y Commits) de AppAndroid, AppFlutter, HelpMom-LandingPage y helpmom-report del 13/11 al 29/11/2026 → subir como `assets/insights-sprint3.png` y descomentar la línea de abajo]
 <!-- ![Insights del Sprint 3](./assets/insights-sprint3.png) -->
