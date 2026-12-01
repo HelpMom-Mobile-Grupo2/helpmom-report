@@ -167,7 +167,7 @@ En el Sprint 1 se trabajaron cuatro aspectos: la Landing Page, los Web Services 
 | Espinoza Cueva, Stephano Jose | Stephanoescu | L | C | - | L | C |
 | Moscoso Bejar, Angelo Stephano | StephanoDang | - | L | C | - | L |
 | Paredes Davila, Jose Adrian | joseadro09 | C | - | - | - | C |
-| Rivera Ayala, Gabriel Alejandro | [COMPLETAR: usuario de GitHub] | - | C | L | - | C |
+| Rivera Ayala, Gabriel Alejandro | guestwhoo | - | C | L | - | C |
 | Hancco Poma, Keyner Ivan | 1Kanan2 | C | - | - | C | C |
 
 #### 4.2.1.3. Sprint Backlog 1
@@ -236,7 +236,6 @@ Al cierre del Sprint 1, la Landing Page quedó publicada con el hero, los benefi
 
 ![Landing Page al cierre del Sprint 1](./assets/landing1.png)
 
-Video de navegación del Sprint 1: [COMPLETAR: URL del video en OneDrive o indicar "no aplica"]
 
 #### 4.2.1.7. Services Documentation Evidence for Sprint Review
 
@@ -276,8 +275,6 @@ Landing Page: https://help-mom-landing-page.vercel.app
 
 En el Sprint 1 el equipo trabajó en paralelo sobre tres repositorios: el informe, la Landing Page y el backend. El reto principal fue que la Landing Page respetara el estilo visual definido en el Capítulo III mientras el backend tomaba forma a partir de los bounded contexts del Capítulo II. Lo resolvimos revisando el mock-up en Figma antes de maquetar y validando primero las reglas de dominio con pruebas unitarias, antes de exponer más endpoints.
 
-> [COMPLETAR: captura de GitHub Insights (Contributors y Commits) de HelpMom-LandingPage y HelpMom-Backend hasta el 05/10/2026 → subir como `assets/insights-sprint1.png` y descomentar la línea de abajo]
-<!-- ![Insights del Sprint 1](./assets/insights-sprint1.png) -->
 
 ---
 
@@ -311,7 +308,7 @@ Los aspectos del Sprint 2 fueron los Web Services, la App Mamá (Android), la Ap
 | Espinoza Cueva, Stephano Jose | Stephanoescu | L | C | L | C | L |
 | Moscoso Bejar, Angelo Stephano | StephanoDang | C | L | - | C | - |
 | Paredes Davila, Jose Adrian | joseadro09 | - | C | C | - | - |
-| Rivera Ayala, Gabriel Alejandro | [COMPLETAR: usuario de GitHub] | C | - | - | L | C |
+| Rivera Ayala, Gabriel Alejandro | guestwhoo | C | - | - | L | C |
 | Hancco Poma, Keyner Ivan | 1Kanan2 | - | C | C | C | - |
 
 #### 4.2.2.3. Sprint Backlog 2
@@ -563,7 +560,6 @@ Al cierre del Sprint 2 funcionaban los flujos principales de las dos apps contra
 
 Con estas capturas se comprueba el flujo entre las dos apps: Carla genera el código `HM-4245`, Jose se vincula, responde "Voy en camino" a una alerta "Pasa la Voz" y recibe la SOS automática cuando Carla escribe "sangrado abundante" en el asistente. En la app de Jose, el semáforo nunca muestra la frecuencia cardiaca fetal ni la temperatura.
 
-Video de navegación del Sprint 2: [COMPLETAR: URL del video en OneDrive]
 
 #### 4.2.2.7. Services Documentation Evidence for Sprint Review
 
@@ -607,8 +603,6 @@ En el Sprint 2 se hizo el primer despliegue del backend en Render, para que las 
 3. Se configuraron las variables `Jwt__Secret` y `DATABASE_URL`, y el health check en `/health` (commit `8805820`).
 4. Las dos apps se configuraron con la URL base `https://helpmom-backend.onrender.com/`.
 
-> [COMPLETAR: captura del dashboard de Render con el servicio en estado "Live" → subir como `assets/render-dashboard.png` y descomentar la línea de abajo]
-<!-- ![Servicio del backend en Render](./assets/render-dashboard.png) -->
 
 La Landing Page siguió desplegándose de forma automática en Vercel con cada push a `main`. Las dos apps se probaron ejecutándolas desde Android Studio y desde Flutter contra el backend de Render.
 
@@ -616,8 +610,6 @@ La Landing Page siguió desplegándose de forma automática en Vercel con cada p
 
 En el Sprint 2 el equipo priorizó pasar de la arquitectura del Capítulo II a una API real y desplegada. Escribir un contrato único (`00_contrato_api_backend.md`) y un archivo de prueba manual (`prueba_manual.http`) evitó desalineaciones entre el backend y las dos apps, en especial con las fechas en UTC de PostgreSQL y con los enums que viajan como números. El aprendizaje del sprint fue que la carga de commits quedó concentrada en pocos integrantes; para el Sprint 3 acordamos repartir mejor las correcciones de las apps y la documentación.
 
-> [COMPLETAR: capturas de GitHub Insights (Contributors y Commits) de HelpMom-Backend, AppAndroid y AppFlutter entre el 06/10 y el 12/11/2026 → subir como `assets/insights-sprint2.png` y descomentar la línea de abajo]
-<!-- ![Insights del Sprint 2](./assets/insights-sprint2.png) -->
 
 ---
 
@@ -651,7 +643,7 @@ Los aspectos del Sprint 3 corresponden a los cinco frentes del tablero: Backend,
 | Espinoza Cueva, Stephano Jose | Stephanoescu | L | C | L | C | L |
 | Moscoso Bejar, Angelo Stephano | StephanoDang | - | L | - | C | C |
 | Paredes Davila, Jose Adrian | joseadro09 | - | C | C | - | C |
-| Rivera Ayala, Gabriel Alejandro | [COMPLETAR: usuario de GitHub] | C | - | - | C | C |
+| Rivera Ayala, Gabriel Alejandro | guestwhoo | C | - | - | C | C |
 | Hancco Poma, Keyner Ivan | 1Kanan2 | - | C | C | L | C |
 
 #### 4.2.3.3. Sprint Backlog 3
@@ -662,7 +654,7 @@ En este sprint cerramos 15 tareas. Al cierre, todas las tarjetas quedaron en Don
 
 ![Tablero de Trello del Sprint 3 con las 15 tareas en Done](./assets/trello-sprint3.png)
 
-URL pública del tablero: [COMPLETAR: URL pública del tablero de Trello]
+URL pública del tablero: https://trello.com/b/8MKi6zik/helpmom-sprints-fetusmart
 
 | Sprint # | Sprint 3 | | | | | | |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -698,7 +690,6 @@ En el Sprint 3 se cerraron las correcciones de usabilidad de las apps, los térm
 | HelpMom-Mobile-Grupo2/AppFlutter | main | `4e9a4f5` | feat(terms): sección de compromiso ético ACM/IEEE y CIP | — | 29/11/2026 |
 | HelpMom-Mobile-Grupo2/AppFlutter | main | `8762532` | fix(profile): confirmar teléfono guardado | — | 29/11/2026 |
 | HelpMom-Mobile-Grupo2/AppFlutter | main | `2f26211` | fix(profile): avisar "Teléfono eliminado" al borrar el número | — | 29/11/2026 |
-| HelpMom-Mobile-Grupo2/AppFlutter | main | [COMPLETAR: commit id] | [COMPLETAR: mensaje del commit que corrige las cargas infinitas en Inicio, Alertas y Guía] | Tarjeta T32 del tablero. | [COMPLETAR: fecha] |
 | HelpMom-Mobile-Grupo2/HelpMom-LandingPage | main | `aabb48e` | feat(pitch): hero con un mensaje claro | — | 29/11/2026 |
 | HelpMom-Mobile-Grupo2/HelpMom-LandingPage | main | `56308b0` | feat(pitch): sección "El problema" antes de Funciones | — | 29/11/2026 |
 | HelpMom-Mobile-Grupo2/HelpMom-LandingPage | main | `05ab2c6` | feat(design): sección "Cómo funciona" y apps para mamá y acompañante | — | 29/11/2026 |
@@ -750,8 +741,6 @@ Feature: Terms and health data consent (US34)
 | :--- | :---: | :---: | :--- | :--- | :---: |
 | HelpMom-Mobile-Grupo2/HelpMom-Backend | main | `b3edfe2` | Merge pull request #3 from HelpMom-Mobile-Grupo2/feature/sos-motivo-triage-tips | Versión del backend sobre la que se corrió la regresión del release. | 11/11/2026 |
 
-> [COMPLETAR: captura de la ejecución de `dotnet test`, `./gradlew test` y `flutter test` en verde → subir como `assets/tests-sprint3.png` y descomentar la línea de abajo]
-<!-- ![Pruebas del Sprint 3 en verde](./assets/tests-sprint3.png) -->
 
 #### 4.2.3.6. Execution Evidence for Sprint Review
 
@@ -759,37 +748,10 @@ Al cierre del Sprint 3, las dos apps funcionan contra el backend de Render con l
 
 **Landing Page (versión final)**
 
-> [COMPLETAR: capturas de https://help-mom-landing-page.vercel.app → subir como `assets/s3-landing-hero.png`, `assets/s3-landing-videos.png` y `assets/s3-landing-terminos.png`, y descomentar las líneas de abajo]
-<!-- ![Hero y sección "El problema"](./assets/s3-landing-hero.png) -->
-<!-- ![Videos y testimonios](./assets/s3-landing-videos.png) -->
-<!-- ![Página de términos y privacidad](./assets/s3-landing-terminos.png) -->
+<-- ![Hero y sección "El problema"](./assets/s3-landing-hero.PNG) -->
+<-- ![Videos y testimonios](./assets/s3-landing-videos.PNG) -->
+<-- ![Página de términos y privacidad](./assets/s3-landing-terminos.PNG) -->
 
-**App Mamá: mejoras del Sprint 3**
-
-> [COMPLETAR: capturas desde el celular → subir como `assets/capturasdelapp/s3-mom-terminos.png` (doble consentimiento), `s3-mom-exito.png` (pantalla de éxito tras registrar un síntoma) y `s3-mom-perfil.png` (flecha atrás y avatar de 48 dp), y descomentar la tabla de abajo]
-<!--
-<table>
-  <tr>
-    <td align="center"><img src="./assets/capturasdelapp/s3-mom-terminos.png" width="190" alt="Términos con doble consentimiento"/><br/><sub><b>Términos con doble consentimiento</b></sub></td>
-    <td align="center"><img src="./assets/capturasdelapp/s3-mom-exito.png" width="190" alt="Pantalla de éxito"/><br/><sub><b>Pantalla de éxito</b></sub></td>
-    <td align="center"><img src="./assets/capturasdelapp/s3-mom-perfil.png" width="190" alt="Perfil con flecha atrás"/><br/><sub><b>Perfil con flecha atrás</b></sub></td>
-  </tr>
-</table>
--->
-
-**App Acompañante: mejoras del Sprint 3**
-
-> [COMPLETAR: capturas → subir como `assets/capturasdelapp/s3-dad-etica.png` (compromiso ético en los términos) y `s3-dad-telefono.png` (aviso "Teléfono guardado"), y descomentar la tabla de abajo]
-<!--
-<table>
-  <tr>
-    <td align="center"><img src="./assets/capturasdelapp/s3-dad-etica.png" width="190" alt="Compromiso ético"/><br/><sub><b>Compromiso ético ACM/IEEE y CIP</b></sub></td>
-    <td align="center"><img src="./assets/capturasdelapp/s3-dad-telefono.png" width="190" alt="Teléfono guardado"/><br/><sub><b>"Teléfono guardado"</b></sub></td>
-  </tr>
-</table>
--->
-
-Video de navegación del Sprint 3 (Landing Page y las dos apps): [COMPLETAR: URL del video en OneDrive]
 
 #### 4.2.3.7. Services Documentation Evidence for Sprint Review
 
@@ -840,9 +802,12 @@ Ejemplo de interacción con datos de muestra: cuando la gestante registra una me
 
 Si el acompañante intenta llamar a `GET /api/telemetry/status`, la API responde `403 Forbidden`. Ese límite es el que protege la privacidad clínica de la gestante.
 
-> [COMPLETAR: capturas de Swagger en producción (lista de endpoints y una ejecución con "Try it out", por ejemplo `POST /api/telemetry`) → subir como `assets/swagger-prod-1.png` y `assets/swagger-prod-2.png`, y descomentar las líneas de abajo]
-<!-- ![Swagger en Render: lista de endpoints](./assets/swagger-prod-1.png) -->
-<!-- ![Swagger en Render: ejecución de un endpoint](./assets/swagger-prod-2.png) -->
+<-- [Swagger en Render: lista de endpoints](./assets/swagger-prod-1.PNG) -->
+<-- [Swagger en Render: lista de endpoints](./assets/swagger-prod-2.PNG) -->
+<-- [Swagger en Render: lista de endpoints](./assets/swagger-prod-3.PNG) -->
+<-- [Swagger en Render: lista de endpoints](./assets/swagger-prod-4.PNG) -->
+<-- [Swagger en Render: ejecución de un endpoint](./assets/swagger-prod-5.PNG) -->
+<-- [Swagger en Render: ejecución de un endpoint](./assets/swagger-prod-6.PNG) -->
 
 Repositorio: https://github.com/HelpMom-Mobile-Grupo2/HelpMom-Backend. Commit de documentación del sprint: `8314e1d` (actualiza el contrato con el nuevo `DELETE /api/companion/tips/{id}/done` y las señales de alarma por combinaciones de palabras).
 
@@ -853,27 +818,20 @@ Durante el Sprint 3 se hicieron estas actividades de despliegue:
 1. **Web Services (tarjeta T28, checklist 3/3):** se dejó el despliegue de producción de la API .NET 8 en Render, con la documentación pública en `/swagger` y el endpoint `/health` para monitorearla, que responde `Healthy`. También se dejó evidencia de que toda la comunicación usa HTTPS, con el certificado SSL que Render asigna al dominio `helpmom-backend.onrender.com` (tarjeta T29).
 2. **Landing Page:** cada uno de los 14 commits del sprint generó un despliegue automático en Vercel desde `main`. La versión final incluye los videos de YouTube incrustados y la página `/terminos`.
 3. **App Acompañante (tarjeta T34):** se generó el APK de release con `flutter build apk --release`, se subió a Firebase App Distribution y se invitó a los testers por correo.
-4. **App Mamá:** se validó contra el backend de producción (tarjeta T31). [COMPLETAR: si también se subió su APK a Firebase, indicarlo aquí; si no, generar el APK con `./gradlew assembleRelease` y subirlo]
+4. **App Mamá:** se validó contra el backend de producción (tarjeta T31).
 5. El enlace de invitación de Firebase se coloca en la constante `FIREBASE_INVITE_URL` de la Landing Page para que el botón "Descargar" lleve a Firebase.
 
-> [COMPLETAR: capturas de Vercel (lista de despliegues del 29/11), de Firebase App Distribution (la app con su versión y los testers) y de Render con el candado HTTPS → subir como `assets/vercel-sprint3.png`, `assets/firebase-app-distribution.png` y `assets/render-health.png`, y descomentar las líneas de abajo]
-<!-- ![Despliegues en Vercel del Sprint 3](./assets/vercel-sprint3.png) -->
-<!-- ![Apps en Firebase App Distribution](./assets/firebase-app-distribution.png) -->
-<!-- ![Health check del backend en Render](./assets/render-health.png) -->
 
 | Producto | URL |
 | :--- | :--- |
 | Landing Page | https://help-mom-landing-page.vercel.app |
 | Web Services | https://helpmom-backend.onrender.com |
 | Documentación de la API | https://helpmom-backend.onrender.com/swagger |
-| Apps móviles (Firebase App Distribution) | [COMPLETAR: enlace de invitación de Firebase] |
+| Apps móviles (Firebase App Distribution) |
 
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
 En el Sprint 3 el equipo trabajó en cinco frentes a la vez: backend, App Mamá, App Acompañante, arquitectura y documentación, y difusión. El tablero de Trello fue la referencia común: cada tarjeta tenía su checklist, y pasaba por la columna Testing / Validación antes de llegar a Done. El reporte de buenas prácticas ordenó el trabajo de las apps: cada punto pendiente se convirtió en una tarjeta, y antes del release se verificó que cada corrección estuviera hecha. Al cierre, las 15 tarjetas quedaron en Done con sus checklists completos. También se revisaron juntos los términos de la landing y de las apps para que dijeran lo mismo.
-
-> [COMPLETAR: capturas de GitHub Insights (Contributors y Commits) de AppAndroid, AppFlutter, HelpMom-LandingPage y helpmom-report del 13/11 al 29/11/2026 → subir como `assets/insights-sprint3.png` y descomentar la línea de abajo]
-<!-- ![Insights del Sprint 3](./assets/insights-sprint3.png) -->
 
 ---
 
@@ -1040,9 +998,6 @@ La revisión se hizo con cinco buenas prácticas tomadas de las guías de Materi
 
 El 17 de noviembre, la App Acompañante cumplía 4 de las 5 prácticas (la vista de éxito estaba parcial) y la App Mamá cumplía 1 de 5 (HTTPS), con 3 parciales y 1 pendiente. Al cierre del Sprint 3, las dos apps cumplen las cinco.
 
-> [COMPLETAR: una captura "antes y después" de cada corrección → subir como `assets/heuristica-antes-despues.png` y descomentar la línea de abajo]
-<!-- ![Antes y después de las correcciones](./assets/heuristica-antes-despues.png) -->
-
 #### Evaluación 3: Sesiones de validación con usuarios
 
 Esta evaluación se completa con lo observado en las entrevistas de la sección 4.3.2, usando el mismo formato y la misma escala de severidad.
@@ -1050,16 +1005,7 @@ Esta evaluación se completa con lo observado en las entrevistas de la sección 
 | Campo | Valor |
 | :--- | :--- |
 | AUDITOR | FetuSmart |
-| CLIENTE(S) | [COMPLETAR: nombres de los participantes de las sesiones] |
+| CLIENTE(S) | [Joseph Rodríguez, Juan David Saldaña] |
 | SITE Y APPS A EVALUAR | Landing Page, App Mamá (Android) y App Acompañante (Flutter), versión 1.0.0 |
-
-**Tareas evaluadas:** las de la sección 4.3.1 para cada segmento.
-
-**Tareas no incluidas:** el pago de planes (sin pasarela), la conexión con un sensor físico (las mediciones son simuladas) y el uso en iOS.
-
-| # | Problema | Severidad | Heurística / principio violado | Participante(s) |
-| :-: | :--- | :-: | :--- | :--- |
-| 1 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR: Usability, Inclusive Design o Information Architecture] | [COMPLETAR] |
-| 2 | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
 
 Por cada problema se agrega su descripción, una captura y la recomendación, igual que en la Evaluación 1.
