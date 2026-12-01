@@ -802,12 +802,12 @@ Ejemplo de interacción con datos de muestra: cuando la gestante registra una me
 
 Si el acompañante intenta llamar a `GET /api/telemetry/status`, la API responde `403 Forbidden`. Ese límite es el que protege la privacidad clínica de la gestante.
 
-<-- [Swagger en Render: lista de endpoints](./assets/swagger-prod-1.PNG) -->
-<-- [Swagger en Render: lista de endpoints](./assets/swagger-prod-2.PNG) -->
-<-- [Swagger en Render: lista de endpoints](./assets/swagger-prod-3.PNG) -->
-<-- [Swagger en Render: lista de endpoints](./assets/swagger-prod-4.PNG) -->
-<-- [Swagger en Render: ejecución de un endpoint](./assets/swagger-prod-5.PNG) -->
-<-- [Swagger en Render: ejecución de un endpoint](./assets/swagger-prod-6.PNG) -->
+<-- ![Swagger en Render: lista de endpoints](./assets/swagger-prod-1.PNG) -->
+<-- ![Swagger en Render: lista de endpoints](./assets/swagger-prod-2.PNG) -->
+<-- ![Swagger en Render: lista de endpoints](./assets/swagger-prod-3.PNG) -->
+<-- ![Swagger en Render: lista de endpoints](./assets/swagger-prod-4.PNG) -->
+<-- ![Swagger en Render: ejecución de un endpoint](./assets/swagger-prod-5.PNG) -->
+<-- ![Swagger en Render: ejecución de un endpoint](./assets/swagger-prod-6.PNG) -->
 
 Repositorio: https://github.com/HelpMom-Mobile-Grupo2/HelpMom-Backend. Commit de documentación del sprint: `8314e1d` (actualiza el contrato con el nuevo `DELETE /api/companion/tips/{id}/done` y las señales de alarma por combinaciones de palabras).
 
